@@ -1,7 +1,7 @@
 #pragma once
 #include <cstddef>
 
-class BST{
+class BST {
 public:
      struct Node {
         int key;
@@ -9,4 +9,9 @@ public:
         Node* right = nullptr;
         explicit Node(int k) : key(k) {}
     };
+
+    BST() = default;
+    ~BST() {clear();}
+    BST(const BST&) = delete;             
+    BST& operator=(const BST&) = delete;
 };
