@@ -19,3 +19,26 @@ bool BST::search(int key) const {
     }
     return false;
 }
+
+bool BST::erase(int key) {
+    Node** link = &root_;
+    while (*link != nullptr && (*link)->key != key) {
+        link = key < (*link)->key ? &(*link)->left : &(*link)->right;
+    }
+    if (*link == nullptr) return false;
+
+    Node* target = *link;
+    if (target->left != nullptr && target->right != nullptr) {
+        Node** succLink = &target->right;
+        while ((*succLink)->left != nullptr) succLink = &(*succLink)->left;
+        Node* succ = *succLink;
+        target->key = succ->key;
+        *succLink = succ->right;   
+        delete succ;
+    } else {
+        *link = target->left != nullptr ? target->left : target->right;
+        delete target;
+    }
+    --size_;
+    return true;
+}
