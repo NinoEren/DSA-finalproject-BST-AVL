@@ -42,3 +42,21 @@ bool BST::erase(int key) {
     --size_;
     return true;
 }
+
+std::vector<int> BST::inorder() const {
+    std::vector<int> out;
+    out.reserve(size_);
+    std::vector<const Node*> stack;
+    const Node* cur = root_;
+    while (cur != nullptr || !stack.empty()) {
+        while (cur != nullptr) {   
+            stack.push_back(cur);
+            cur = cur->left;
+        }
+        cur = stack.back();
+        stack.pop_back();
+        out.push_back(cur->key);
+        cur = cur->right;
+    }
+    return out;
+}
