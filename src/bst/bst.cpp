@@ -60,3 +60,21 @@ std::vector<int> BST::inorder() const {
     }
     return out;
 }
+
+void BST::clear() {
+    Node* cur = root_;
+    while (cur != nullptr) {
+        if (cur->left != nullptr) {
+            Node* l = cur->left;
+            cur->left = l->right;
+            l->right = cur;
+            cur = l;
+        } else {
+            Node* next = cur->right;
+            delete cur;
+            cur = next;
+        }
+    }
+    root_ = nullptr;
+    size_ = 0;
+}
