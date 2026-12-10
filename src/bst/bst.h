@@ -1,0 +1,12 @@
+#pragma once
+#include <cstddef>
+
+class BST{
+public:
+     struct Node {
+        int key;
+        Node* left = nullptr;
+        Node* right = nullptr;
+        explicit Node(int k) : key(k) {}
+    };
+};
