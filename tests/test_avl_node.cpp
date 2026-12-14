@@ -35,11 +35,40 @@ static void test_height_and_balance() {
     freeTree(root);
 }
 
+static void test_rotations_by_hand() {
+    // 30(20(10)) -> xoay phải -> 20(10,30)
+    AVLNode* n30 = new AVLNode(30);
+    AVLNode* n20 = new AVLNode(20);
+    AVLNode* n10 = new AVLNode(10);
+    n30->left = n20;
+    n20->left = n10;
+    AVLTree::updateHeight(n20);
+    AVLTree::updateHeight(n30);
+    AVLNode* r = AVLTree::rotateRight(n30);
+    CHECK(r == n20 && r->left == n10 && r->right == n30);
+    CHECK(r->height == 2 && n30->height == 1);
+    freeTree(r);
+
+    // 10(.,20(.,30)) -> xoay trái -> 20(10,30)
+    AVLNode* a = new AVLNode(10);
+    AVLNode* b = new AVLNode(20);
+    AVLNode* c = new AVLNode(30);
+    a->right = b;
+    b->right = c;
+    AVLTree::updateHeight(b);
+    AVLTree::updateHeight(a);
+    AVLNode* r2 = AVLTree::rotateLeft(a);
+    CHECK(r2 == b && r2->left == a && r2->right == c);
+    CHECK(r2->height == 2 && a->height == 1);
+    freeTree(r2);
+}
+
 int main() {
     AVLTree t;
     CHECK(t.size() == 0);
     CHECK(t.root() == nullptr);
     std::cout << "test_avl_node: OK\n";
     test_height_and_balance();
+    test_rotations_by_hand();
     return 0;
 }

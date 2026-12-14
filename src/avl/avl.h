@@ -70,16 +70,30 @@ public:
     }
 
     // Xoay phải quanh y, trả về gốc mới của cây con (ca LL).
+    //        y              x
+    //       / \            / \
+    //      x   T3   ->   T1   y
+    //     / \                / \
+    //   T1   T2            T2   T3
     static AVLNode* rotateRight(AVLNode* y) {
-        // TODO (bước 3): vẽ T1..T4 ra giấy trước. Con trỏ nào đổi?
-        //   height nút nào cập nhật trước, nút nào sau?
-        return y;
+        AVLNode* x = y->left;
+        AVLNode* t2 = x->right;
+        x->right = y;
+        y->left = t2;
+        updateHeight(y);  // y bị hạ xuống: cập nhật trước
+        updateHeight(x);  // x lên làm gốc: cập nhật sau
+        return x;
     }
 
-    // Xoay trái quanh x, trả về gốc mới của cây con (ca RR).
+    // Xoay trái quanh x, trả về gốc mới của cây con (ca RR). Ảnh gương của rotateRight.
     static AVLNode* rotateLeft(AVLNode* x) {
-        // TODO (bước 3): ảnh gương của rotateRight
-        return x;
+        AVLNode* y = x->right;
+        AVLNode* t2 = y->left;
+        y->left = x;
+        x->right = t2;
+        updateHeight(x);
+        updateHeight(y);
+        return y;
     }
 
     // stats: insRot_ hoặc eraRot_ tuỳ đang insert hay erase.
