@@ -40,8 +40,13 @@ public:
         return erased;
     }
 
-    bool search([[maybe_unused]] int key) const {
-        // TODO (bước 2): dạng lặp (while)
+    bool search(int key) const {
+        const AVLNode* cur = root_;
+        while (cur) {
+            if (key < cur->key) cur = cur->left;
+            else if (key > cur->key) cur = cur->right;
+            else return true;
+        }
         return false;
     }
 
@@ -54,13 +59,14 @@ public:
 
     static int height(const AVLNode* n) { return n ? n->height : 0; }
 
-    static void updateHeight([[maybe_unused]] AVLNode* n) {
-        // TODO (bước 2): height của n tính từ hai con
+    // Gọi khi hai con đã có height đúng (con trước, cha sau).
+    static void updateHeight(AVLNode* n) {
+        n->height = 1 + std::max(height(n->left), height(n->right));
     }
 
-    static int balanceFactor([[maybe_unused]] const AVLNode* n) {
-        // TODO (bước 2): h(trái) - h(phải); n có thể là nullptr
-        return 0;
+    // bf = h(trái) - h(phải); mất cân bằng khi |bf| > 1.
+    static int balanceFactor(const AVLNode* n) {
+        return n ? height(n->left) - height(n->right) : 0;
     }
 
     // Xoay phải quanh y, trả về gốc mới của cây con (ca LL).
