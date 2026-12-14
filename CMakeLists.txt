@@ -8,7 +8,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 include_directories(${CMAKE_SOURCE_DIR}/src)
 
 # Tất cả file .cpp trong src/ (trừ bench.cpp) dùng chung cho test và bench
-file(GLOB LIB_SRC CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/src/*.cpp)
+file(GLOB_RECURSE LIB_SRC CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/src/*.cpp)
 list(FILTER LIB_SRC EXCLUDE REGEX "bench\\.cpp$")
 
 if(MSVC)
