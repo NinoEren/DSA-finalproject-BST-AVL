@@ -1,8 +1,10 @@
 #pragma once
+#include <cstddef>
 #include <string>
 #include <type_traits>
+#include <unordered_map>
 #include <utility>
-
+#include <vector>
 struct CheckResult{
     bool ok = true;
     std::string msg;
