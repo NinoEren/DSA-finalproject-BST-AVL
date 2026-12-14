@@ -14,7 +14,7 @@ Ghi NGAY khi dùng AI (không để dồn). Mỗi dòng là một lần dùng. C
 | 14/12/2026 | Lộc | Claude | Hỏi cách xử lý merge conflict và stash trong git | Lệnh git trong terminal, không có code trong repo | Chạy git status, git log, git stash show và đọc output trước khi làm tiếp; sửa conflict |
 | 14/12/2026 | Lộc | Claude | Xin khung avl.h và thứ tự commit | src/avl/avl.h (khung AI: ff602d3; bước 1 đến 4: 20ecae7, 0316d44, 3a5e346), tests/test_avl_node.cpp | Khung do AI tạo, tự gõ thân hàm; đã vẽ tay rotateRight trên cây 30(20(10)) trước khi gõ; ctest: xanh, không lỗi |
 | 14/12/2026 | Lộc | Claude | Đối chiếu commit với AI usage log, hỏi cách dọn nhánh, sửa lại log | docs/AI_usage_log.md, nhánh git (không có code) | Kiểm tra lại commit hash và tên file trước khi commit |
-
+| 14/12/2026 | Phước | Claude | Tạo code kiểm thứ tự BST và size và duyệt postorder, tính lại chiều cao từng nút| src/check.h | Kiểm tra lại code hoạt động và bổ sung thư viện còn thiếu |
 
 
 ## Số giờ thực hiện Tuần 1
