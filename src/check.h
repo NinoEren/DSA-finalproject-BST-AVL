@@ -56,4 +56,45 @@ CheckResult checkInvariant(const Node* root, std::size_t  expectedSize, bool req
                         " nut, ky vong " + std::to_string(expectedSize));
     }
 
+    // 2) Chiều cao + cân bằng: duyệt postorder bằng stack, tính lại height của
+    //    từng nút từ hai con.
+    std::unordered_map<const Node*, int> h;
+    h.reserve(expectedSize * 2 + 1);
+    std::vector<const Node*> st;
+    const Node* cur = root;
+    const Node* last = nullptr;
+    while (cur != nullptr || !st.empty()) {
+        if (cur != nullptr) {
+            st.push_back(cur);
+            cur = cur->left;
+            continue;
+        }
+        const Node* top = st.back();
+        if (top->right != nullptr && last != top->right) {
+            cur = top->right;
+            continue;
+        }
+        int hl = top->left ? h[top->left] : 0;
+        int hr = top->right ? h[top->right] : 0;
+        int real = 1 + (hl > hr ? hl : hr);
+        h[top] = real;
+
+        if (requireBalanced) {
+            int diff = hl - hr;
+            if (diff > 1 || diff < -1)
+                return fail("mat can bang tai khoa " + std::to_string(top->key) +
+                            ": hL = " + std::to_string(hl) +
+                            ", hR = " + std::to_string(hr));
+        }
+        if constexpr (check_detail::HasHeight<Node>::value) {
+            if (static_cast<int>(top->height) != real)
+                return fail("height luu trong node sai tai khoa " +
+                            std::to_string(top->key) + ": luu " +
+                            std::to_string(static_cast<int>(top->height)) +
+                            ", thuc te " + std::to_string(real));
+        }
+        last = top;
+        st.pop_back();
+    }
+    return CheckResult{};
 }
