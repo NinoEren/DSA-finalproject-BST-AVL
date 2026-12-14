@@ -96,18 +96,31 @@ public:
         return y;
     }
 
+    // Gọi trên đường quay lại của insert/erase.
     // stats: insRot_ hoặc eraRot_ tuỳ đang insert hay erase.
-    static AVLNode* rebalance(AVLNode* n, [[maybe_unused]] RotationStats& stats) {
+    static AVLNode* rebalance(AVLNode* n, RotationStats& stats) {
         updateHeight(n);
         int bf = balanceFactor(n);
 
-        if (bf > 1) {
-            // TODO (bước 4): nhìn bf của n->left để chọn LL hay LR.
-            //   Chú ý trường hợp bf con == 0 (chỉ xảy ra khi erase).
+        if (bf > 1) {  // lệch trái
+            // bf con trái >= 0: LL. Dấu = chỉ xảy ra khi erase và vẫn xoay đơn.
+            if (balanceFactor(n->left) >= 0) {
+                ++stats.LL;
+                return rotateRight(n);
+            }
+            // bf con trái < 0: LR = xoay trái con, rồi xoay phải nút.
+            ++stats.LR;
+            n->left = rotateLeft(n->left);
+            return rotateRight(n);
         }
-        if (bf < -1) {
-            // TODO (bước 4): nhìn bf của n->right để chọn RR hay RL.
-            //   Chú ý trường hợp bf con == 0.
+        if (bf < -1) {  // lệch phải
+            if (balanceFactor(n->right) <= 0) {
+                ++stats.RR;
+                return rotateLeft(n);
+            }
+            ++stats.RL;
+            n->right = rotateRight(n->right);
+            return rotateLeft(n);
         }
         return n;  // đã cân bằng
     }
