@@ -19,7 +19,7 @@ Ghi NGAY khi dùng AI (không để dồn). Mỗi dòng là một lần dùng. C
 | 17/12/2026 | Lộc | Claude | Xin khung benchmark 4 tổ hợp BST/AVL × random/sorted | src/bench.cpp (AI: ‹hash›; sửa: ‹hash›) | Tự viết phần đo thời gian và xuất CSV theo đúng cột quy ước. Chạy n = 1.000, so height với treeStats: ‹kết quả›.
 | 17/12/2026 | Lộc | Claude | Hỏi cách build bằng CMake trên Windows (lỗi đường dẫn có dấu) | Không có code trong repo | Chuyển repo sang đường dẫn không dấu, build lại; ctest xanh. |
 | 17/12/2026 | Lộc | Claude | Xin khung test_handtrace.cpp in cây từng bước cho A1, A3, A5, A8 | tests/test_handtrace.cpp (AI: ‹hash›) | Bổ sung code vào khung AI tạo, kiểm tra và chỉnh sửa bản nháp Self-Explanation AVL |
-
+| 17/12/2026 | Lộc | Gemini | Hoàn thiện test_handtrace.cpp, giải thích bench runner/nhiệm vụ Tuần 2 và xử lý merge/build/ctest trên main | tests/test_handtrace.cpp, lệnh git/CMake trên main | Đối chiếu ký hiệu nút rỗng của print.h, gắn checkInvariant khi có trên main, xác nhận MERGE_MSG/merge nhánh và kiểm tra build/ctest/push lên main |
 
 
 ## Số giờ thực hiện Tuần 1
@@ -39,10 +39,10 @@ Tổng cả nhóm: 20 giờ.
 | Hạng mục | Lộc | Phước |
 |---|---|---|
 | Lập trình cá nhân (Lộc: hiểu thuật toán AVL, vẽ và chạy tay, `avl.h` bước 1–4, unit test; Phước: `checkInvariant`, `test_oracle`, `test_avl_invariant`) | 6 giờ | 6 giờ |
-| Tính tay ví dụ A1, A3, A5, A8 (Phước tính, Lộc chạy chương trình đối chiếu) | ⟨ ⟩ giờ | ⟨ ⟩ giờ |
-| Viết nháp Self-Explanation (Lộc: yêu cầu 2 – AVL; Phước: yêu cầu 1 – BST) | ⟨ ⟩ giờ | ⟨ ⟩ giờ |
+| Tính tay ví dụ A1, A3, A5, A8 (Phước tính, Lộc chạy chương trình đối chiếu) | 1 giờ | [điền giờ] giờ |
+| Viết nháp Self-Explanation (Lộc: yêu cầu 2 – AVL; Phước: yêu cầu 1 – BST) | 0.5 giờ | [điền giờ] giờ |
 | Review chéo cuối tuần (làm chung) | 3 giờ | 3 giờ |
-| Dọn nợ Tuần 1, xử lý git và AI Usage Log (làm chung) | ⟨ ⟩ giờ | ⟨ ⟩ giờ |
-| **Tổng** | **⟨ ⟩ giờ** | **⟨ ⟩ giờ** |
+| Dọn nợ Tuần 1, xử lý git và AI Usage Log (làm chung) | 2 giờ | 2 giờ |
+| **Tổng** | ** giờ** | **[điền tổng] giờ** |
 
-Tổng cả nhóm: ⟨ ⟩ giờ.
+Tổng cả nhóm: [điền tổng cả nhóm] giờ.
