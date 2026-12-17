@@ -9,12 +9,14 @@
 #include <iostream>
 #include <random>
 #include <set>
+#include <type_traits>
+#include <utility>
 #include <vector>
 
 #include "../src/bst/bst.h"
 #include "../src/check.h"
 #if __has_include("../src/avl.h")
-#include "../src/avl/avl.h"   // class AVL: insert, erase, search, inorder, size, root
+#include "../src/avl.h"   // class AVLTree: insert, erase, search, size, root
 #define HAVE_AVL 1
 #endif
 
@@ -26,6 +28,30 @@
             std::abort();                                                       \
         }                                                                       \
     } while (0)
+
+
+// BST có inorder(); AVLTree của Lộc không có, nên nếu thiếu thì tự duyệt inorder
+// (dạng lặp) từ root(). Nhờ vậy test chạy được với cả hai cây.
+template <class T, class = void> struct HasInorder : std::false_type {};
+template <class T>
+struct HasInorder<T, std::void_t<decltype(std::declval<const T&>().inorder())>> : std::true_type {};
+template <class T>
+std::vector<int> inorderOf(const T& t) {
+    if constexpr (HasInorder<T>::value) {
+        return t.inorder();
+    } else {
+        std::vector<int> out;
+        auto cur = t.root();
+        std::vector<decltype(cur)> st;
+        while (cur != nullptr || !st.empty()) {
+            while (cur != nullptr) { st.push_back(cur); cur = cur->left; }
+            cur = st.back(); st.pop_back();
+            out.push_back(cur->key);
+            cur = cur->right;
+        }
+        return out;
+    }
+}
 
 struct Stats {
     long insTrue = 0, insDup = 0, eraseHit = 0, eraseMiss = 0, searchHit = 0, searchMiss = 0;
@@ -43,7 +69,7 @@ Stats runOracle(const char* name, bool requireBalanced, std::uint64_t seed,
 
     auto fullCheck = [&](int step) {
         REQUIRE(t.size() == oracle.size(), name, seed, step);
-        REQUIRE(t.inorder() == std::vector<int>(oracle.begin(), oracle.end()),
+        REQUIRE(inorderOf(t) == std::vector<int>(oracle.begin(), oracle.end()),
                 name, seed, step);
         CheckResult r = checkInvariant(t.root(), t.size(), requireBalanced);
         if (!r) std::cerr << "invariant: " << r.msg << "\n";
@@ -102,7 +128,7 @@ void runAll(const char* name, bool requireBalanced) {
 int main() {
     runAll<BST>("BST", false);   // BST thuong: khong yeu cau can bang
 #ifdef HAVE_AVL
-    runAll<AVL>("AVL", true);    // AVL: kiem them |hL - hR| <= 1 va height luu trong node
+    runAll<AVLTree>("AVL", true);    // AVL: kiem them |hL - hR| <= 1 va height luu trong node
 #else
     std::cout << "AVL: bo qua (chua co src/avl.h)\n";
 #endif
