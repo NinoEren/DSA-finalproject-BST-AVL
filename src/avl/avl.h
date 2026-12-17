@@ -130,13 +130,15 @@ private:
     std::size_t size_;
     RotationStats insRot_, eraRot_;
 
-    AVLNode* insertRec(AVLNode* n, [[maybe_unused]] int key,
-                       [[maybe_unused]] bool& inserted) {
-        // TODO (bước 5):
-        //  1. n == nullptr: tạo nút mới, inserted = true
-        //  2. key nhỏ hơn: đi trái; lớn hơn: đi phải; bằng: không làm gì
-        //  3. trên đường quay lại: return rebalance(n, insRot_)
-        return n;
+    AVLNode* insertRec(AVLNode* n, int key, bool& inserted) {
+        if (!n) {
+            inserted = true;
+            return new AVLNode(key);
+        }
+        if (key < n->key) n->left = insertRec(n->left, key, inserted);
+        else if (key > n->key) n->right = insertRec(n->right, key, inserted);
+        else return n;  // khoá trùng: không đổi
+        return rebalance(n, insRot_);
     }
 
     static AVLNode* minNode(AVLNode* n) {
@@ -155,8 +157,10 @@ private:
         return n;
     }
 
-    static void clear([[maybe_unused]] AVLNode* n) {
-        // TODO (bước 5): giải phóng hậu thứ tự. Đệ quy chấp nhận được vì
-        //   chiều cao AVL <= ~1,44 log2 n
+    static void clear(AVLNode* n) {
+        if (!n) return;
+        clear(n->left);
+        clear(n->right);
+        delete n;
     }
 };

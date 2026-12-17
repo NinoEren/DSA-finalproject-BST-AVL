@@ -63,6 +63,27 @@ static void test_rotations_by_hand() {
     freeTree(r2);
 }
 
+static void test_insert_basic() {
+    AVLTree t;
+    CHECK(!t.search(5));
+    CHECK(t.insert(5));
+    CHECK(!t.insert(5));  // trùng: false, cây không đổi
+    CHECK(t.size() == 1 && t.root()->height == 1);
+    CHECK(t.search(5) && !t.search(6));
+}
+
+static void test_sorted_insert() {
+    // Giá trị kỳ vọng lấy từ bảng sanity Mục 12 của kế hoạch.
+    // Nếu lệch, tìm lỗi, không sửa số cho khớp.
+    AVLTree t;
+    for (int i = 1; i <= 1000; ++i) CHECK(t.insert(i));
+    CHECK(t.size() == 1000);
+    CHECK(t.root()->height == 10);
+    CHECK(t.insertRotations().total() == 990);
+    CHECK(t.insertRotations().RR == 990);  // chèn tăng dần chỉ sinh ca RR
+    CHECK(t.insertRotations().LL == 0);
+}
+
 int main() {
     AVLTree t;
     CHECK(t.size() == 0);
