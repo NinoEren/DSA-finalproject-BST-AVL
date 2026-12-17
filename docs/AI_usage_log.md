@@ -14,15 +14,15 @@ Ghi NGAY khi dùng AI (không để dồn). Mỗi dòng là một lần dùng. C
 | 14/12/2026 | Lộc | Claude | Hỏi cách xử lý merge conflict và stash trong git | Lệnh git trong terminal, không có code trong repo | Chạy git status, git log, git stash show và đọc output trước khi làm tiếp; sửa conflict |
 | 14/12/2026 | Lộc | Claude | Xin khung avl.h và thứ tự commit | src/avl/avl.h (khung AI: ff602d3; bước 1 đến 4: 20ecae7, 0316d44, 3a5e346), tests/test_avl_node.cpp | Khung do AI tạo, tự gõ thân hàm; đã vẽ tay rotateRight trên cây 30(20(10)) trước khi gõ; ctest: xanh, không lỗi |
 | 14/12/2026 | Lộc | Claude | Đối chiếu commit với AI usage log, hỏi cách dọn nhánh, sửa lại log | docs/AI_usage_log.md, nhánh git (không có code) | Kiểm tra lại commit hash và tên file trước khi commit |
-| 14/12/2026 | Phước | Claude | Tạo code kiểm thứ tự BST và size và duyệt postorder, tính lại chiều cao từng nút| src/check.h | Kiểm tra lại code hoạt động và bổ sung thư viện còn thiếu |
+| 14/12/2026 | Phước | Claude | Tạo code kiểm thứ tự BST và size và duyệt postorder, tính lại chiều cao từng nút | src/check.h | Kiểm tra lại code hoạt động và bổ sung thư viện còn thiếu |
 | 17/12/2026 | Lộc | Claude | Xin khung printTree dạng ngoặc lồng | src/avl/avl.h (khung AI: ‹hash›; hoàn thiện: ‹hash›) | AI chỉ cho khung hàm rỗng; mình tự viết thân hàm. Đối chiếu output với cây vẽ tay A1 và A5, khớp. |
-| 17/12/2026 | Lộc | Claude | Xin khung benchmark 4 tổ hợp BST/AVL × random/sorted | src/bench.cpp (AI: ‹hash›; sửa: ‹hash›) | Tự viết phần đo thời gian và xuất CSV theo đúng cột quy ước. Chạy n = 1.000, so height với treeStats: ‹kết quả›.
+| 17/12/2026 | Lộc | Claude | Xin khung benchmark 4 tổ hợp BST/AVL × random/sorted | src/bench.cpp (AI: ‹hash›; sửa: ‹hash›) | Tự viết phần đo thời gian và xuất CSV theo đúng cột quy ước. Chạy n = 1.000, so height với treeStats: ‹kết quả›. |
 | 17/12/2026 | Lộc | Claude | Hỏi cách build bằng CMake trên Windows (lỗi đường dẫn có dấu) | Không có code trong repo | Chuyển repo sang đường dẫn không dấu, build lại; ctest xanh. |
 | 17/12/2026 | Lộc | Claude | Xin khung test_handtrace.cpp in cây từng bước cho A1, A3, A5, A8 | tests/test_handtrace.cpp (AI: ‹hash›) | Bổ sung code vào khung AI tạo, kiểm tra và chỉnh sửa bản nháp Self-Explanation AVL |
 | 17/12/2026 | Lộc | Gemini | Hoàn thiện test_handtrace.cpp, giải thích bench runner/nhiệm vụ Tuần 2 và xử lý merge/build/ctest trên main | tests/test_handtrace.cpp, lệnh git/CMake trên main | Đối chiếu ký hiệu nút rỗng của print.h, gắn checkInvariant khi có trên main, xác nhận MERGE_MSG/merge nhánh và kiểm tra build/ctest/push lên main |
 | 17/12/2026 | Phước | Claude | Tạo code kiểm tra đối chứng với std::set: cùng dãy thao tác ngẫu nhiên, so kết quả bool và inorder, cho BST (từ ngày 3) và AVL (khi erase xong). | tests/test_oracle.cpp | Đối chiếu tên file và vị trí file, sửa đổi để chạy được, test đã chạy ổn định |
 | 17/12/2026 | Phước | Claude | Tạo code kiểm tra ngẫu nhiên ≥ 10⁴ thao tác xen kẽ insert/erase (nhiều seed; khoảng khoá nhỏ để có nhiều khoá trùng và xoá hụt), assert(checkInvariant) sau MỖI thao tác; ghi max số lần xoay trong một lần erase; chạy kèm ASan/UBSan. | tests/test_avl_invariant.cpp | Đối chiếu tên file và vị trí file, sửa đổi để chạy được, test đã chạy ổn định |
-
+| 17/12/2026 | Lộc | Gemini | Lập báo cáo tiến độ Tuần 1–2 và kế hoạch Tuần 3, rà soát số giờ và log AI | Nội dung báo cáo Tuần 1–2 & kế hoạch Tuần 3, docs/AI_usage_log.md | Rà lại phạm vi công việc theo kế hoạch gốc, kiểm tra số liệu giờ làm và đối chiếu phần còn thiếu trước khi chốt |
 
 ## Số giờ thực hiện Tuần 1
 
@@ -41,10 +41,10 @@ Tổng cả nhóm: 20 giờ.
 | Hạng mục | Lộc | Phước |
 |---|---|---|
 | Lập trình cá nhân (Lộc: hiểu thuật toán AVL, vẽ và chạy tay, `avl.h` bước 1–4, unit test; Phước: `checkInvariant`, `test_oracle`, `test_avl_invariant`) | 6 giờ | 6 giờ |
-| Tính tay ví dụ A1, A3, A5, A8 (Phước tính, Lộc chạy chương trình đối chiếu) | 1 giờ | [điền giờ] giờ |
-| Viết nháp Self-Explanation (Lộc: yêu cầu 2 – AVL; Phước: yêu cầu 1 – BST) | 0.5 giờ | [điền giờ] giờ |
-| Review chéo cuối tuần (làm chung) | 3 giờ | 3 giờ |
+| Tính tay ví dụ A1, A3, A5, A8 (Phước tính, Lộc chạy chương trình đối chiếu) | 1 giờ | 1 giờ |
+| Viết nháp Self-Explanation (Lộc: yêu cầu 2 – AVL; Phước: yêu cầu 1 – BST) | 0.5 giờ | 0.5 giờ |
+| Review chéo cuối tuần (làm chung) | 1 giờ | 1 giờ |
 | Dọn nợ Tuần 1, xử lý git và AI Usage Log (làm chung) | 2 giờ | 2 giờ |
-| **Tổng** | ** giờ** | **[điền tổng] giờ** |
+| **Tổng** | **10.5 giờ** | **10.5 giờ** |
 
-Tổng cả nhóm: [điền tổng cả nhóm] giờ.
+Tổng cả nhóm: 21 giờ.
