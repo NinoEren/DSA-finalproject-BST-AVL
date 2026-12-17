@@ -15,7 +15,8 @@ Ghi NGAY khi dùng AI (không để dồn). Mỗi dòng là một lần dùng. C
 | 14/12/2026 | Lộc | Claude | Xin khung avl.h và thứ tự commit | src/avl/avl.h (khung AI: ff602d3; bước 1 đến 4: 20ecae7, 0316d44, 3a5e346), tests/test_avl_node.cpp | Khung do AI tạo, tự gõ thân hàm; đã vẽ tay rotateRight trên cây 30(20(10)) trước khi gõ; ctest: xanh, không lỗi |
 | 14/12/2026 | Lộc | Claude | Đối chiếu commit với AI usage log, hỏi cách dọn nhánh, sửa lại log | docs/AI_usage_log.md, nhánh git (không có code) | Kiểm tra lại commit hash và tên file trước khi commit |
 | 14/12/2026 | Phước | Claude | Tạo code kiểm thứ tự BST và size và duyệt postorder, tính lại chiều cao từng nút| src/check.h | Kiểm tra lại code hoạt động và bổ sung thư viện còn thiếu |
-| 14/12/2026 | Claude | Hỏi cấu trúc avl.h, thứ tự commit; nhận bản code AVL (rebalance, insert, erase) và test | src/avl/avl.h, tests/test_avl_node.cpp | <bạn tự điền: tự gõ lại từng hàm? vẽ tay rotateRight? chạy test nào? sửa gì?> |
+| 17/12/2026 | Lộc | Claude | Tiếp tục với phần còn dang dở, tạo cho tôi file docs quy ước và code phần print | Bổ sung các code ở thân hàm do AI tạo, kiểm tra docs và code printTree |
+
 
 
 ## Số giờ thực hiện Tuần 1
