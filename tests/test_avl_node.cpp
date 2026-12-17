@@ -7,6 +7,7 @@
 #include "avl/avl.h"   // chỉnh theo test_bst.cp
 #include <random>
 #include <set>
+#include "print.h"
 
 // CHECK đánh giá biểu thức ngoài assert, tránh side effect nằm trong assert.
 #define CHECK(x) do { bool c_ = (x); assert(c_); (void)c_; } while (0)
@@ -150,6 +151,19 @@ static void test_random_vs_std_set() {
     CHECK(t.size() == ref.size());
 }
 
+static void test_print_tree() {
+    CHECK(printTree(nullptr) == ".");
+
+    AVLNode* n30 = new AVLNode(30);
+    n30->left = new AVLNode(20);
+    n30->left->left = new AVLNode(10);
+    n30->left->right = new AVLNode(25);
+    n30->right = new AVLNode(40);
+    n30->right->right = new AVLNode(50);
+    CHECK(printTree(n30) == "30(20(10,25),40(.,50))");
+    freeTree(n30);
+}
+
 int main() {
     AVLTree t;
     CHECK(t.size() == 0);
@@ -162,6 +176,7 @@ int main() {
     test_four_insert_cases();
     test_erase_cases();
     test_random_vs_std_set();
-    
+    test_print_tree();
+
     return 0;
 }
