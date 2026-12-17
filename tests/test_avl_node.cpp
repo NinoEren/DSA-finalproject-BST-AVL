@@ -84,6 +84,28 @@ static void test_sorted_insert() {
     CHECK(t.insertRotations().LL == 0);
 }
 
+// Chèn 3 khoá theo từng kiểu mất cân bằng; kiểm tra ca xoay và gốc cây.
+static void insert3(AVLTree& t, int a, int b, int c) {
+    CHECK(t.insert(a));
+    CHECK(t.insert(b));
+    CHECK(t.insert(c));
+}
+
+static void test_four_insert_cases() {
+    {   AVLTree t; insert3(t, 30, 20, 10);   // LL
+        CHECK(t.insertRotations().LL == 1 && t.insertRotations().total() == 1);
+        CHECK(t.root()->key == 20 && t.root()->height == 2); }
+    {   AVLTree t; insert3(t, 10, 20, 30);   // RR
+        CHECK(t.insertRotations().RR == 1 && t.insertRotations().total() == 1);
+        CHECK(t.root()->key == 20 && t.root()->height == 2); }
+    {   AVLTree t; insert3(t, 30, 10, 20);   // LR
+        CHECK(t.insertRotations().LR == 1 && t.insertRotations().total() == 1);
+        CHECK(t.root()->key == 20 && t.root()->height == 2); }
+    {   AVLTree t; insert3(t, 10, 30, 20);   // RL
+        CHECK(t.insertRotations().RL == 1 && t.insertRotations().total() == 1);
+        CHECK(t.root()->key == 20 && t.root()->height == 2); }
+}
+
 int main() {
     AVLTree t;
     CHECK(t.size() == 0);
@@ -91,5 +113,8 @@ int main() {
     std::cout << "test_avl_node: OK\n";
     test_height_and_balance();
     test_rotations_by_hand();
+    test_insert_basic();
+    test_sorted_insert();
+    test_four_insert_cases();
     return 0;
 }
