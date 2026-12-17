@@ -13,10 +13,19 @@
 #include <utility>
 #include <vector>
 
+#ifndef ORACLE_LINK_EXTERNAL
+#include "../src/bst/bst.cpp"
+#include "../src/check.h"
+#if __has_include("../src/avl/avl.cpp")
+#include "../src/avl/avl.cpp"
+#define HAVE_AVL_CPP 1
+#endif
+#endif
+
 #include "../src/bst/bst.h"
 #include "../src/check.h"
-#if __has_include("../src/avl.h")
-#include "../src/avl.h"   // class AVLTree: insert, erase, search, size, root
+#if __has_include("../src/avl/avl.h")
+#include "../src/avl/avl.h"
 #define HAVE_AVL 1
 #endif
 
