@@ -20,6 +20,8 @@ Ghi NGAY khi dùng AI (không để dồn). Mỗi dòng là một lần dùng. C
 | 17/12/2026 | Lộc | Claude | Hỏi cách build bằng CMake trên Windows (lỗi đường dẫn có dấu) | Không có code trong repo | Chuyển repo sang đường dẫn không dấu, build lại; ctest xanh. |
 | 17/12/2026 | Lộc | Claude | Xin khung test_handtrace.cpp in cây từng bước cho A1, A3, A5, A8 | tests/test_handtrace.cpp (AI: ‹hash›) | Bổ sung code vào khung AI tạo, kiểm tra và chỉnh sửa bản nháp Self-Explanation AVL |
 | 17/12/2026 | Lộc | Gemini | Hoàn thiện test_handtrace.cpp, giải thích bench runner/nhiệm vụ Tuần 2 và xử lý merge/build/ctest trên main | tests/test_handtrace.cpp, lệnh git/CMake trên main | Đối chiếu ký hiệu nút rỗng của print.h, gắn checkInvariant khi có trên main, xác nhận MERGE_MSG/merge nhánh và kiểm tra build/ctest/push lên main |
+| 17/12/2026 | Phước | Claude | Tạo code kiểm tra đối chứng với std::set: cùng dãy thao tác ngẫu nhiên, so kết quả bool và inorder, cho BST (từ ngày 3) và AVL (khi erase xong). | tests/test_oracle.cpp | Đối chiếu tên file và vị trí file, sửa đổi để chạy được, test đã chạy ổn định |
+| 17/12/2026 | Phước | Claude | Tạo code kiểm tra ngẫu nhiên ≥ 10⁴ thao tác xen kẽ insert/erase (nhiều seed; khoảng khoá nhỏ để có nhiều khoá trùng và xoá hụt), assert(checkInvariant) sau MỖI thao tác; ghi max số lần xoay trong một lần erase; chạy kèm ASan/UBSan. | tests/test_avl_invariant.cpp | Đối chiếu tên file và vị trí file, sửa đổi để chạy được, test đã chạy ổn định |
 
 
 ## Số giờ thực hiện Tuần 1
