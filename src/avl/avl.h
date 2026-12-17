@@ -142,19 +142,31 @@ private:
     }
 
     static AVLNode* minNode(AVLNode* n) {
-        // TODO (bước 7): nút nhỏ nhất của cây con n
+        while (n->left) n = n->left;
         return n;
     }
 
-    AVLNode* eraseRec(AVLNode* n, [[maybe_unused]] int key,
-                      [[maybe_unused]] bool& erased) {
-        // TODO (bước 7):
-        //  1. n == nullptr: không tìm thấy
-        //  2. tìm key như insert
-        //  3. gặp key: 3 trường hợp (lá / 1 con / 2 con dùng successor).
-        //     Nhớ delete nút bị bỏ.
-        //  4. n còn tồn tại thì rebalance(n, eraRot_) ở MỌI tổ tiên khi quay lại
-        return n;
+    AVLNode* eraseRec(AVLNode* n, int key, bool& erased) {
+        if (!n) return nullptr;  // không tìm thấy
+
+        if (key < n->key) {
+            n->left = eraseRec(n->left, key, erased);
+        } else if (key > n->key) {
+            n->right = eraseRec(n->right, key, erased);
+        } else {
+            erased = true;
+            if (!n->left || !n->right) {  // lá hoặc một con
+                AVLNode* child = n->left ? n->left : n->right;
+                delete n;
+                return child;  // tổ tiên sẽ rebalance khi quay lại
+            }
+            // Hai con: thay bằng successor, rồi xoá successor khỏi cây con phải.
+            AVLNode* s = minNode(n->right);
+            n->key = s->key;
+            bool dummy = false;
+            n->right = eraseRec(n->right, s->key, dummy);
+        }
+        return rebalance(n, eraRot_);  // Mọi tổ tiên đều được cân bằng lại
     }
 
     static void clear(AVLNode* n) {

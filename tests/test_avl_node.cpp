@@ -4,7 +4,9 @@
 
 #include <cassert>
 #include <iostream>
-#include "avl/avl.h"   // chỉnh theo test_bst.cpp
+#include "avl/avl.h"   // chỉnh theo test_bst.cp
+#include <random>
+#include <set>
 
 // CHECK đánh giá biểu thức ngoài assert, tránh side effect nằm trong assert.
 #define CHECK(x) do { bool c_ = (x); assert(c_); (void)c_; } while (0)
@@ -106,6 +108,48 @@ static void test_four_insert_cases() {
         CHECK(t.root()->key == 20 && t.root()->height == 2); }
 }
 
+static void inorder(const AVLNode* n, std::vector<int>& out) {
+    if (!n) return;
+    inorder(n->left, out);
+    out.push_back(n->key);
+    inorder(n->right, out);
+}
+
+static void test_erase_cases() {
+    AVLTree t;
+    for (int k : {20, 10, 30, 5, 15, 25, 40}) t.insert(k);
+
+    CHECK(!t.erase(999));   // khoá không tồn tại
+    CHECK(t.size() == 7);
+    CHECK(t.erase(5));      // lá
+    CHECK(t.erase(30));     // hai con
+    CHECK(t.erase(20));     // gốc, hai con
+
+    std::vector<int> v;
+    inorder(t.root(), v);
+    CHECK((v == std::vector<int>{10, 15, 25, 40}));
+    CHECK(t.size() == 4);
+
+    for (int k : v) CHECK(t.erase(k));   // xoá hết rồi cây rỗng
+    CHECK(t.root() == nullptr && t.size() == 0);
+}
+
+static void test_random_vs_std_set() {
+    // Smoke test. Bất biến cân bằng do checkInvariant độc lập của Phước kiểm tra.
+    std::mt19937_64 rng(1);
+    AVLTree t;
+    std::set<int> ref;
+    for (int i = 0; i < 20000; ++i) {
+        int key = static_cast<int>(rng() % 200);
+        if (rng() % 2 == 0) CHECK(t.insert(key) == ref.insert(key).second);
+        else CHECK(t.erase(key) == (ref.erase(key) > 0));
+    }
+    std::vector<int> v;
+    inorder(t.root(), v);
+    CHECK((v == std::vector<int>(ref.begin(), ref.end())));
+    CHECK(t.size() == ref.size());
+}
+
 int main() {
     AVLTree t;
     CHECK(t.size() == 0);
@@ -116,5 +160,8 @@ int main() {
     test_insert_basic();
     test_sorted_insert();
     test_four_insert_cases();
+    test_erase_cases();
+    test_random_vs_std_set();
+    
     return 0;
 }
