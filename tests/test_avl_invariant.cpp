@@ -10,25 +10,18 @@
 #include <numeric>
 #include <random>
 #include <set>
-#include <type_traits>
 #include <utility>
 #include <vector>
 
-#include "../src/avl/avl.h"     // class AVL: insert, erase, size, root()
+#include "../src/avl/avl.h"     // class AVLTree: insert, erase, size, root()
 #include "../src/check.h"
 
-// ---- ĐỔI CHO KHỚP avl.h NẾU CẦN -------------------------------------------------
-// Cần một hàm trả TỔNG số lần xoay đã thực hiện từ lúc tạo cây (cộng dồn).
-// Mặc định: AVL có phương thức rotations(). Nếu bộ đếm của Lộc tên khác (hoặc tách
-// LL/RR/LR/RL), sửa rotCount() thành tổng của chúng.
-template <class T, class = void> struct HasRot : std::false_type {};
-template <class T>
-struct HasRot<T, std::void_t<decltype(std::declval<const T&>().rotations())>> : std::true_type {};
-template <class T> long rotCount(const T& t) {
-    if constexpr (HasRot<T>::value) return static_cast<long>(t.rotations());
-    else return 0;
+// Bộ đếm xoay của AVLTree: insertRotations() / eraseRotations() cộng dồn từ lúc tạo
+// cây, mỗi cái có total() = LL + RR + LR + RL. Quy ước của Lộc: LR/RL tính 1 ca.
+inline long rotCount(const AVLTree& t, bool isInsert) {
+    return static_cast<long>(isInsert ? t.insertRotations().total()
+                                      : t.eraseRotations().total());
 }
-// ---------------------------------------------------------------------------------
 
 #define REQUIRE(cond, seed, step)                                               \
     do {                                                                        \
@@ -43,12 +36,12 @@ struct Result { long maxEraseRot = 0, maxInsertRot = 0; long ops = 0; };
 
 // Thực hiện một thao tác, đối chiếu với std::set, kiểm bất biến, ghi số xoay.
 struct Runner {
-    AVL t; std::set<int> oracle; Result res; std::uint64_t seed;
+    AVLTree t; std::set<int> oracle; Result res; std::uint64_t seed;
     explicit Runner(std::uint64_t s) : seed(s) {}
     void step(bool isInsert, int key) {
-        long before = rotCount(t);
+        long before = rotCount(t, isInsert);
         bool got = isInsert ? t.insert(key) : t.erase(key);
-        long rot = rotCount(t) - before;
+        long rot = rotCount(t, isInsert) - before;
         bool expect = isInsert ? oracle.insert(key).second : (oracle.erase(key) > 0);
         ++res.ops;
         REQUIRE(got == expect, seed, res.ops);
@@ -102,14 +95,9 @@ int main() {
               << "max xoay trong mot lan erase = " << overallErase << "\n"
               << "max xoay trong mot lan insert = " << overallInsert << "\n";
 
-    if constexpr (HasRot<AVL>::value) {
-        // Insert chỉ cần 1 lần xoay đơn hoặc kép: <= 2 nếu mỗi xoay đơn tính 1.
-        REQUIRE(overallInsert <= 2, 0, -1);
-        // Tiêu chí nghiệm thu: ít nhất một lần erase phải xoay > 1 lần.
-        REQUIRE(overallErase > 1, 0, -1);
-    } else {
-        std::cout << "CANH BAO: AVL chua co bo dem xoay (rotations()); "
-                     "sua rotCount() cho khop avl.h de do tieu chi 'max xoay/erase > 1'.\n";
-    }
+    // Insert chỉ cần tối đa 1 ca xoay (đơn hoặc kép; LR/RL tính 1 ca).
+    REQUIRE(overallInsert <= 1, 0, -1);
+    // Tiêu chí nghiệm thu: ít nhất một lần erase phải xoay > 1 ca.
+    REQUIRE(overallErase > 1, 0, -1);
     return 0;
 }
