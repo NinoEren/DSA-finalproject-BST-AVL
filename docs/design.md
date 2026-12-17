@@ -15,3 +15,10 @@
 | Assert trong test | Không đặt NDEBUG; file test có #ifdef NDEBUG #error |
 | Stack | BST hoàn toàn dạng lặp; AVL dùng đệ quy |
 | Git | main + nhánh theo việc; người kia review trước khi merge |
+
+### Quy ước đếm xoay
+- Bộ đếm `RotationStats` ghi số lần **cân bằng lại** theo loại ca: LL, RR, LR, RL.
+- Một ca LR hoặc RL tính là **1** lần, dù về mặt cơ học gồm 2 phép xoay đơn.
+- Đếm riêng cho insert (`insertRotations`) và erase (`eraseRotations`).
+- Với dữ liệu tăng dần chỉ phát sinh ca RR, nên số lần xoay = n − chiều cao
+  (kiểm tra bằng bảng sanity Mục 12).
