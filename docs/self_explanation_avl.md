@@ -1,4 +1,4 @@
-# Self-Explanation: Cây AVL (bản nháp)
+# Self-Explanation: Cây AVL
 
 ## 1. Bất biến
 Với mọi nút: |h(trái) - h(phải)| <= 1, đồng thời vẫn giữ thứ tự BST.

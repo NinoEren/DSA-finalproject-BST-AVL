@@ -15,7 +15,10 @@ Ghi NGAY khi dùng AI (không để dồn). Mỗi dòng là một lần dùng. C
 | 14/12/2026 | Lộc | Claude | Xin khung avl.h và thứ tự commit | src/avl/avl.h (khung AI: ff602d3; bước 1 đến 4: 20ecae7, 0316d44, 3a5e346), tests/test_avl_node.cpp | Khung do AI tạo, tự gõ thân hàm; đã vẽ tay rotateRight trên cây 30(20(10)) trước khi gõ; ctest: xanh, không lỗi |
 | 14/12/2026 | Lộc | Claude | Đối chiếu commit với AI usage log, hỏi cách dọn nhánh, sửa lại log | docs/AI_usage_log.md, nhánh git (không có code) | Kiểm tra lại commit hash và tên file trước khi commit |
 | 14/12/2026 | Phước | Claude | Tạo code kiểm thứ tự BST và size và duyệt postorder, tính lại chiều cao từng nút| src/check.h | Kiểm tra lại code hoạt động và bổ sung thư viện còn thiếu |
-| 17/12/2026 | Lộc | Claude | Tiếp tục với phần còn dang dở, tạo cho tôi file docs quy ước và code phần print | Bổ sung các code ở thân hàm do AI tạo, kiểm tra docs và code printTree |
+| 17/12/2026 | Lộc | Claude | Xin khung printTree dạng ngoặc lồng | src/avl/avl.h (khung AI: ‹hash›; hoàn thiện: ‹hash›) | AI chỉ cho khung hàm rỗng; mình tự viết thân hàm. Đối chiếu output với cây vẽ tay A1 và A5, khớp. |
+| 17/12/2026 | Lộc | Claude | Xin khung benchmark 4 tổ hợp BST/AVL × random/sorted | src/bench.cpp (AI: ‹hash›; sửa: ‹hash›) | Tự viết phần đo thời gian và xuất CSV theo đúng cột quy ước. Chạy n = 1.000, so height với treeStats: ‹kết quả›.
+| 17/12/2026 | Lộc | Claude | Hỏi cách build bằng CMake trên Windows (lỗi đường dẫn có dấu) | Không có code trong repo | Chuyển repo sang đường dẫn không dấu, build lại; ctest xanh. |
+| 17/12/2026 | Lộc | Claude | Xin khung test_handtrace.cpp in cây từng bước cho A1, A3, A5, A8 | tests/test_handtrace.cpp (AI: ‹hash›) | Bổ sung code vào khung AI tạo, kiểm tra và chỉnh sửa bản nháp Self-Explanation AVL |
 
 
 
@@ -35,10 +38,10 @@ Tổng cả nhóm: 20 giờ.
 
 | Hạng mục | Lộc | Phước |
 |---|---|---|
-| Lập trình cá nhân (Lộc: hiểu thuật toán AVL, vẽ và chạy tay, `avl.h` bước 1–4, unit test; Phước: `checkInvariant`, `test_oracle`, `test_avl_invariant`) | 3 giờ | 3 giờ |
+| Lập trình cá nhân (Lộc: hiểu thuật toán AVL, vẽ và chạy tay, `avl.h` bước 1–4, unit test; Phước: `checkInvariant`, `test_oracle`, `test_avl_invariant`) | 6 giờ | 6 giờ |
 | Tính tay ví dụ A1, A3, A5, A8 (Phước tính, Lộc chạy chương trình đối chiếu) | ⟨ ⟩ giờ | ⟨ ⟩ giờ |
 | Viết nháp Self-Explanation (Lộc: yêu cầu 2 – AVL; Phước: yêu cầu 1 – BST) | ⟨ ⟩ giờ | ⟨ ⟩ giờ |
-| Review chéo cuối tuần (làm chung) | ⟨ ⟩ giờ | ⟨ ⟩ giờ |
+| Review chéo cuối tuần (làm chung) | 3 giờ | 3 giờ |
 | Dọn nợ Tuần 1, xử lý git và AI Usage Log (làm chung) | ⟨ ⟩ giờ | ⟨ ⟩ giờ |
 | **Tổng** | **⟨ ⟩ giờ** | **⟨ ⟩ giờ** |
 
