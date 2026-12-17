@@ -69,12 +69,13 @@ public:
         return n ? height(n->left) - height(n->right) : 0;
     }
 
-    // Xoay phải quanh y, trả về gốc mới của cây con (ca LL).
-    //        y              x
-    //       / \            / \
-    //      x   T3   ->   T1   y
-    //     / \                / \
-    //   T1   T2            T2   T3
+    /*
+             y              x
+            / \            / \
+           x   T3   ->   T1   y
+          / \                / \
+        T1   T2            T2   T3
+    */
     static AVLNode* rotateRight(AVLNode* y) {
         AVLNode* x = y->left;
         AVLNode* t2 = x->right;
