@@ -12,11 +12,12 @@
 
 using Keys = std::vector<int>;
 
-// Cây mẫu:        50
-//              /      \
-//            30        70
-//           /  \      /  \
-//         20    40  60    80
+/*Cây mẫu:       50
+              /      \
+            30        70
+          /  \      /  \
+        20    40  60    80
+*/
 static void build(BST& t) {
     for (int k : {50, 30, 70, 20, 40, 60, 80}) {
         bool inserted = t.insert(k);   // gọi ngoài assert để không phụ thuộc NDEBUG
