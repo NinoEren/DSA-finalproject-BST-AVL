@@ -1,0 +1,13 @@
+seed 0: OK, max xoay/erase = 3, max xoay/insert = 1
+seed 1: OK, max xoay/erase = 3, max xoay/insert = 1
+seed 2: OK, max xoay/erase = 3, max xoay/insert = 1
+seed 3: OK, max xoay/erase = 3, max xoay/insert = 1
+seed 4: OK, max xoay/erase = 3, max xoay/insert = 1
+seed 5: OK, max xoay/erase = 3, max xoay/insert = 1
+seed 6: OK, max xoay/erase = 3, max xoay/insert = 1
+seed 7: OK, max xoay/erase = 3, max xoay/insert = 1
+seed 8: OK, max xoay/erase = 3, max xoay/insert = 1
+seed 9: OK, max xoay/erase = 3, max xoay/insert = 1
+TONG: 420000 thao tac, invariant dung sau moi thao tac
+max xoay trong mot lan erase = 3
+max xoay trong mot lan insert = 1

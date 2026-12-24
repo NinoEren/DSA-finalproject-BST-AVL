@@ -1,0 +1,4 @@
+=== ulimit -s 512 (KB) ===
+512
+test_bst: OK
+exit=0
