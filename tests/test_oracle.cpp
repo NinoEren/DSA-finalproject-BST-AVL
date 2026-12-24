@@ -1,4 +1,4 @@
-// Test đối chứng (oracle): cùng một dãy thao tác ngẫu nhiên chạy trên cây và trên
+﻿// Test đối chứng (oracle): cùng một dãy thao tác ngẫu nhiên chạy trên cây và trên
 // std::set; mọi kết quả bool, search, size và inorder phải giống nhau.
 // std::set là "đáp án đúng" vì nó độc lập với code của nhóm.
 #ifdef NDEBUG
@@ -14,7 +14,7 @@
 #include <vector>
 
 #ifndef ORACLE_LINK_EXTERNAL
-#include "../src/bst/bst.cpp"
+#include "../src/bst/bst.h"
 #include "../src/check.h"
 #if __has_include("../src/avl/avl.cpp")
 #include "../src/avl/avl.cpp"
