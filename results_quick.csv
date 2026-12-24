@@ -1,0 +1,7 @@
+tree,dist,n,seed,height,avg_depth,build_ms,search_ms,rotations,commit,flags
+BST,random,1000,0,21,10.934,0.1166,0.0292,0,unknown,-O2 -DNDEBUG
+AVL,random,1000,0,12,9.201,0.0937,0.0379,463,unknown,-O2 -DNDEBUG
+BST,random,1000,1,22,12.375,0.0638,0.0224,0,unknown,-O2 -DNDEBUG
+AVL,random,1000,1,12,9.24,0.0809,0.0368,467,unknown,-O2 -DNDEBUG
+BST,sorted,1000,0,1000,500.5,0.5484,0.722,0,unknown,-O2 -DNDEBUG
+AVL,sorted,1000,0,10,8.987,0.0448,0.0239,990,unknown,-O2 -DNDEBUG
