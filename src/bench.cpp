@@ -18,50 +18,85 @@ static double msSince(std::chrono::steady_clock::time_point start) {
     return std::chrono::duration<double, std::milli>(stop - start).count();
 }
 
-// Dùng chung cho BST và AVLTree để hai cây được đo theo cùng một cách.
+#ifdef NDEBUG
+static const char* const FLAGS = "-O2 -DNDEBUG";
+#else
+static const char* const FLAGS = "debug";
+#endif
+
+// Same measurement code for BST and AVLTree.
 template <class Tree>
-void runOne(std::ostream& out, const std::string& treeName, const std::string& dist,
-            int n, std::uint64_t seed, const std::vector<int>& keys) {
+bool runOne(std::ostream& out, const std::string& treeName, const std::string& dist,
+            int n, std::uint64_t seed, const std::vector<int>& keys,
+            const std::string& commit) {
+    std::cerr << treeName << ' ' << dist << " n=" << n << " seed=" << seed << '\n';
     Tree t;
 
     auto start = std::chrono::steady_clock::now();
     for (int k : keys) t.insert(k);
     double buildMs = msSince(start);
 
-    // Giữ lại kết quả search để -O2 không lược bỏ vòng lặp.
+    // Keep the search results so -O2 cannot remove the loop.
     std::size_t found = 0;
     start = std::chrono::steady_clock::now();
     for (int k : keys) found += t.search(k);
     double searchMs = msSince(start);
 
     if (found != keys.size()) {
-        std::cerr << "Loi: " << treeName << "/" << dist << " chi tim thay " << found << " khoa\n";
-        return;
+        std::cerr << "Error: " << treeName << '/' << dist << " found only " << found << " keys\n";
+        return false;
     }
 
-    // Đặt ngoài đoạn đo để không tính vào thời gian.
+    // Outside the timed sections.
     TreeStats s = treeStats(t.root());
     out << treeName << ',' << dist << ',' << n << ',' << seed << ','
         << s.height << ',' << s.avgDepth() << ','
-        << buildMs << ',' << searchMs << ',' << rotations(t) << '\n';
+        << buildMs << ',' << searchMs << ',' << rotations(t) << ','
+        << commit << ',' << FLAGS << '\n';
+    out.flush();  // keep finished rows if the run is interrupted
+    return true;
 }
 
-int main() {
-    std::ofstream out("results.csv");
+// Usage: bench [--quick] [--commit <hash>]
+int main(int argc, char** argv) {
+    bool quick = false;
+    std::string commit = "unknown";
+    for (int i = 1; i < argc; ++i) {
+        const std::string arg = argv[i];
+        if (arg == "--quick") {
+            quick = true;
+        } else if (arg == "--commit" && i + 1 < argc) {
+            commit = argv[++i];
+        } else {
+            std::cerr << "Usage: bench [--quick] [--commit <hash>]\n";
+            return 1;
+        }
+    }
+
+    const char* file = quick ? "results_quick.csv" : "results.csv";
+    std::ofstream out(file);
     if (!out) {
-        std::cerr << "Khong mo duoc results.csv\n";
+        std::cerr << "Cannot open " << file << '\n';
         return 1;
     }
-    out << "tree,dist,n,seed,height,avg_depth,build_ms,search_ms,rotations\n";
+    out << "tree,dist,n,seed,height,avg_depth,build_ms,search_ms,rotations,commit,flags\n";
 
-    const int n = 1000;
-    // Seed cố định: lần chạy nào cũng ra cùng dữ liệu.
-    const std::uint64_t seed = 0;
-    const auto random = genRandom(n, seed);
-    const auto sorted = genAscending(n);
+    const std::vector<int> sizes = quick ? std::vector<int>{1000}
+                                         : std::vector<int>{1000, 10000, 100000};
+    const std::uint64_t seedCount = quick ? 2 : 10;
 
-    runOne<BST>(out, "BST", "random", n, seed, random);
-    runOne<AVLTree>(out, "AVL", "random", n, seed, random);
-    runOne<BST>(out, "BST", "sorted", n, seed, sorted);
-    runOne<AVLTree>(out, "AVL", "sorted", n, seed, sorted);
+    bool ok = true;
+    for (int n : sizes) {
+        for (std::uint64_t seed = 0; seed < seedCount; ++seed) {
+            const auto keys = genRandom(n, seed);
+            ok &= runOne<BST>(out, "BST", "random", n, seed, keys, commit);
+            ok &= runOne<AVLTree>(out, "AVL", "random", n, seed, keys, commit);
+        }
+        // Sorted input has no randomness: one run (seed column = 0).
+        // BST with n = 100000 is O(n^2) and takes a while.
+        const auto keys = genAscending(n);
+        ok &= runOne<BST>(out, "BST", "sorted", n, 0, keys, commit);
+        ok &= runOne<AVLTree>(out, "AVL", "sorted", n, 0, keys, commit);
+    }
+    return ok ? 0 : 1;
 }
