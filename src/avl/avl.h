@@ -43,11 +43,11 @@ public:
     bool search(int key) const {
         const AVLNode* cur = root_;
         while (cur) {
-            if (key < cur->key) cur = cur->left;
-            else if (key > cur->key) cur = cur->right;
-            else return true;
-        }
+            if (key == cur->key) return true;
+                cur = key < cur->key ? cur->left : cur->right;
+            }
         return false;
+
     }
 
     std::size_t size() const { return size_; }
