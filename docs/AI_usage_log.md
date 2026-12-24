@@ -26,6 +26,7 @@ Ghi NGAY khi dùng AI (không để dồn). Mỗi dòng là một lần dùng. C
 | 24/12/2026 | Lộc | Claude | Mở rộng bench runner: n = 1k/10k/100k, seed 0-9, --quick, cột commit/flags | src/bench.cpp | AI viết code; Lộc build, fix và chạy, results.csv đủ 66 dòng số liệu | [a81e141](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/a81e1412e553f46d12e6ce1e09d516041902894d) |
 | 24/12/2026 | Lộc | Claude | Hỏi vì sao AVL search chậm hơn BST | src/avl/avl.h (search) | Lộc chạy code, passed | [95f679d](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/95f679dbc4fed39b93a12069294582f83abe9694) |
 24/12/2026 | Lộc | Claude | Vẽ sơ đồ 4 ca xoay và ca erase bf=0 | report/figures/rotations, scripts/draw_rotations.py | AI viết script và tạo hình; Lộc đối chiếu với avl.h
+24/12/2026 | Lộc | Claude | AI viết khung phân tích độ phức tạp | report/04_complexity.md | Lộc hoàn thiện nháp phân tích độ phức tạp
 
 ## Số giờ thực hiện Tuần 1
 
