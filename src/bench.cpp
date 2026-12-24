@@ -1,67 +1,28 @@
-#include <chrono>
-#include <cstddef>
-#include <cstdint>
-#include <fstream>
-#include <iostream>
-#include <string>
-#include <vector>
-#include "avl/avl.h"
-#include "bst/bst.h"
-#include "gen.h"
-#include "utils.h"
-
-static long long rotations(const BST&) { return 0; }
-static long long rotations(const AVLTree& t) { return t.insertRotations().total(); }
-
-static double msSince(std::chrono::steady_clock::time_point start) {
-    auto stop = std::chrono::steady_clock::now();
-    return std::chrono::duration<double, std::milli>(stop - start).count();
-}
-
-// Dùng chung cho BST và AVLTree để hai cây được đo theo cùng một cách.
 template <class Tree>
 void runOne(std::ostream& out, const std::string& treeName, const std::string& dist,
-            int n, std::uint64_t seed, const std::vector<int>& keys) {
+            int n, std::uint64_t seed, const std::vector<int>& keys,
+            const std::string& commit) {
     Tree t;
-
-    auto start = std::chrono::steady_clock::now();
-    for (int k : keys) t.insert(k);
-    double buildMs = msSince(start);
-
-    // Giữ lại kết quả search để -O2 không lược bỏ vòng lặp.
-    std::size_t found = 0;
-    start = std::chrono::steady_clock::now();
-    for (int k : keys) found += t.search(k);
-    double searchMs = msSince(start);
-
-    if (found != keys.size()) {
-        std::cerr << "Loi: " << treeName << "/" << dist << " chi tim thay " << found << " khoa\n";
-        return;
-    }
-
-    // Đặt ngoài đoạn đo để không tính vào thời gian.
-    TreeStats s = treeStats(t.root());
-    out << treeName << ',' << dist << ',' << n << ',' << seed << ','
-        << s.height << ',' << s.avgDepth() << ','
-        << buildMs << ',' << searchMs << ',' << rotations(t) << '\n';
+    // TODO 1: do buildMs (insert tat ca keys)
+    // TODO 2: do searchMs (search tat ca keys, cong vao found)
+    // TODO 3: neu found != keys.size() thi bao loi va return
+    // TODO 4: goi treeStats(t.root())
+    // TODO 5: ghi 1 dong CSV: tree,dist,n,seed,height,avg_depth,
+    //         build_ms,search_ms,rotations,commit,flags
 }
 
-int main() {
-    std::ofstream out("results.csv");
-    if (!out) {
-        std::cerr << "Khong mo duoc results.csv\n";
-        return 1;
-    }
-    out << "tree,dist,n,seed,height,avg_depth,build_ms,search_ms,rotations\n";
+int main(int argc, char** argv) {
+    bool quick = false;
+    std::string commit = "unknown";
+    // TODO 6: doc tham so --quick va --commit <hash> tu argv
 
-    const int n = 1000;
-    // Seed cố định: lần chạy nào cũng ra cùng dữ liệu.
-    const std::uint64_t seed = 0;
-    const auto random = genRandom(n, seed);
-    const auto sorted = genAscending(n);
+    // TODO 7: mo file (quick: results_quick.csv, con lai: results.csv), ghi header
 
-    runOne<BST>(out, "BST", "random", n, seed, random);
-    runOne<AVLTree>(out, "AVL", "random", n, seed, random);
-    runOne<BST>(out, "BST", "sorted", n, seed, sorted);
-    runOne<AVLTree>(out, "AVL", "sorted", n, seed, sorted);
+    // TODO 8: sizes = quick ? {1000} : {1000, 10000, 100000}
+    // TODO 9: voi moi n:
+    //           random: seed 0..9 (quick: 0..1), chay BST va AVLTree
+    //           sorted: chay 1 lan, seed = 0, chay BST va AVLTree
+
+    std::cerr << "bench.cpp chua hoan thien\n";
+    return 1;   // TODO 10: doi thanh 0 khi xong
 }
