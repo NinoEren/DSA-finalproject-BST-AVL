@@ -1,0 +1,5 @@
+tree,dist,n,seed,height,avg_depth,build_ms,search_ms,rotations
+BST,random,1000,0,21,10.934,0.0909,0.0216,0
+AVL,random,1000,0,12,9.201,0.1132,0.0377,463
+BST,sorted,1000,0,1000,500.5,1.2954,0.7455,0
+AVL,sorted,1000,0,10,8.987,0.0789,0.029,990
