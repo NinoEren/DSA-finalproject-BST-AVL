@@ -33,6 +33,7 @@ Ghi NGAY khi dùng AI (không để dồn). Mỗi dòng là một lần dùng. C
 | 25/12/2026 | Lộc | Claude | Soạn mục 6, 7 Self-Explanation AVL | docs/self_explanation_avl.md | AI soạn từ log và kết quả test; Lộc kiểm tra lại | [fff275a](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/fff275a451cb74fdad38bf60f9df4bdd908d9952) |
 | 25/12/2026 | Lộc | Claude | Giải thích 4 ca xoay (yêu cầu 5) | report/03_selfexp_req5.md | AI viết nháp; Lộc đối chiếu với avl.h và chỉnh sửa | [5abd509](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/5abd5098ba9b5ace8d5d997a390b5abe2b12d935) |
 | 25/12/2026 | Lộc | Claude | Viết Problem restatement | report/01_restatement.md | AI viết nháp; Lộc đối chiếu với đề và chỉnh | [ea52c38](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/ea52c38604ba07e17fef6cf988df6da8a7f50c92) |
+| 25/12/2026 | Lộc | Claude | Viết báo cáo tuần 3 và kế hoạch tuần 4 | Nội dung báo cáo Tuần 3 trên website | Kiểm tra lại toàn bộ nội dung sau khi định dạng, bổ sung ngày tháng, chuyển sang markdown nhập trực tiếp vào website (không đính kèm file) | — |
 
 ## Số giờ thực hiện Tuần 1
 
