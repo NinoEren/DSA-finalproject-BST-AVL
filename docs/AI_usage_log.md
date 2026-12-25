@@ -30,6 +30,8 @@ Ghi NGAY khi dùng AI (không để dồn). Mỗi dòng là một lần dùng. C
 24/12/2026 | Phước | Claude | AI viết Tổng hợp bảng và biểu đồ (matplotlib, trục log): chiều cao, độ sâu tìm kiếm TB, thời gian build/search; AVL và BST cùng một hình | report/table.md | Phước kiểm tra lại đúng kết quả các test chưa| [345956a] https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/345956a01700422d7981a4010a4fc0d27e56537b|
 | 25/12/2026 | Lộc | Claude | Bảng số liệu lệch results.csv, xin script sinh bảng | scripts/make_table.py, report/figures/table.md | Chạy script, đối chiếu số với results.csv | — |
 | 25/12/2026 | Lộc | Claude | Đối chiếu lý thuyết – thực nghiệm | report/04_complexity.md, mục 7 | AI lập bảng và viết nháp nhận xét; Lộc đối chiếu số với results.csv và chỉnh lại | — |
+| 25/12/2026 | Lộc | Claude | Soạn mục 6, 7 Self-Explanation AVL | docs/self_explanation_avl.md | AI soạn từ log và kết quả test; Lộc kiểm tra lại | — |
+| 25/12/2026 | Lộc | Claude | Giải thích 4 ca xoay (yêu cầu 5) | report/03_selfexp_req5.md | AI viết nháp; Lộc đối chiếu với avl.h và chỉnh sửa | — |
 
 ## Số giờ thực hiện Tuần 1
 
