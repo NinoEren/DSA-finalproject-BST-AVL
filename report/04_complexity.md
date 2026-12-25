@@ -60,3 +60,29 @@ tiệm cận 4,311·ln n. BST không có gì bảo đảm O(log n) với mọi t
 | search / insert / erase | O(log n) | O(n) | O(log n) |
 | Số ca xoay khi insert | — | — | ≤ 1 |
 | Số ca xoay khi erase | — | — | O(log n) |
+
+## 7. Đối chiếu lý thuyết và thực nghiệm
+
+Nguồn: results.csv (random: trung bình 10 seed 0–9; sorted: 1 lần chạy).
+
+| n | BST random, độ sâu TB (đo / lý thuyết) | BST random, chiều cao | AVL random, chiều cao | AVL sorted, chiều cao | Cận trên AVL | Cận dưới |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1.000 | 11,741 / 11,986 | 21,4 | 12 | 10 | 14,0 | 10 |
+| 10.000 | 16,531 / 16,577 | 31,4 | 16 | 14 | 18,8 | 14 |
+| 100.000 | 21,069 / 21,181 | 40,4 | 20 | 17 | 23,6 | 17 |
+
+BST sorted: chiều cao đúng bằng n, độ sâu TB đúng bằng (n+1)/2
+(500,5; 5.000,5; 50.000,5).
+
+### Nhận xét
+1. **BST random:** độ sâu trung bình đo được thấp hơn lý thuyết khoảng 2,0% (n = 1.000),
+0,3% (n = 10.000) và 0,5% (n = 100.000). Công thức cho giá trị kỳ vọng trên mọi hoán vị,
+còn thí nghiệm chỉ lấy 10 seed. Cả ba độ lệch đều nhỏ hơn độ lệch chuẩn giữa các seed
+(0,47; 0,82; 0,32).
+
+2. **AVL:** chiều cao đo được (12, 16, 20 với dữ liệu random) thấp hơn cận trên
+(14,0; 18,8; 23,6). Cận trên ứng với cây AVL ít nút nhất cho mỗi chiều cao (cây Fibonacci).
+Cây sinh từ dữ liệu trong thí nghiệm không lệch đến mức đó.
+
+3. **Dữ liệu sorted:** khi n tăng 10 lần, chiều cao BST cũng tăng 10 lần (h = n, tức O(n)).
+Chiều cao AVL chỉ tăng 3–4 tầng (10, 14, 17), gần với log₂10 ≈ 3,3, đúng với O(log n).
