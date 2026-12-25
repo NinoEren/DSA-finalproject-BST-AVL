@@ -14,7 +14,7 @@ Ghi NGAY khi dùng AI (không để dồn). Mỗi dòng là một lần dùng. C
 | 14/12/2026 | Lộc | Claude | Hỏi cách xử lý merge conflict và stash trong git | Lệnh git trong terminal, không có code trong repo | Chạy git status, git log, git stash show và đọc output trước khi làm tiếp; sửa conflict | — |
 | 14/12/2026 | Lộc | Claude | Xin khung avl.h và thứ tự commit | src/avl/avl.h (khung AI: ff602d3; bước 1 đến 4: 20ecae7, 0316d44, 3a5e346), tests/test_avl_node.cpp | Khung do AI tạo, tự gõ thân hàm; đã vẽ tay rotateRight trên cây 30(20(10)) trước khi gõ; ctest: xanh, không lỗi | [ff602d3](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/ff602d3ebcbcef23655c2b8676f30767315b8d04) [20ecae7](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/20ecae7050f18aa63f55e898cbca6c1c758a437f) [0316d44](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/0316d4417146aabaaff2d915453ab484faa2bf62) [3a5e346](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/3a5e346548d9499e409edcc465ff75abcc79e981) |
 | 14/12/2026 | Lộc | Claude | Đối chiếu commit với AI usage log, hỏi cách dọn nhánh, sửa lại log | docs/AI_usage_log.md, nhánh git (không có code) | Kiểm tra lại commit hash và tên file trước khi commit | — |
-| 14/12/2026 | Phước | Claude | Tạo code kiểm thứ tự BST và size và duyệt postorder, tính lại chiều cao từng nút| src/check.h | Kiểm tra lại code hoạt động và bổ sung thư viện còn thiếu | [94ee22c](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/94ee22cdf56bc409ce0d46a878a00001e0c3a109) |
+| 14/12/2026 | Phước | Claude | Tạo code kiểm thứ tự BST và size và duyệt postorder, tính lại chiều cao từng nút | src/check.h | Kiểm tra lại code hoạt động và bổ sung thư viện còn thiếu | [94ee22c](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/94ee22cdf56bc409ce0d46a878a00001e0c3a109) |
 | 17/12/2026 | Lộc | Claude | Xin khung printTree dạng ngoặc lồng | src/print.h, tests/test_avl_node.cpp (commit 272bb67) | AI chỉ cho khung hàm rỗng; mình tự viết thân hàm. Đối chiếu output với cây vẽ tay A1 và A5, khớp. | [272bb67](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/272bb67cb8f2ffb7260871d1323486df7f06ae0e) |
 | 17/12/2026 | Lộc | Claude | Xin khung benchmark 4 tổ hợp BST/AVL × random/sorted | src/bench.cpp (AI: 53b06d1; sửa: 588e247) | Tự viết phần đo thời gian và xuất CSV theo đúng cột quy ước. Chạy n = 1.000, height đo bằng treeStats: random BST 21, AVL 12; sorted BST 1000, AVL 10. | [53b06d1](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/53b06d129f497e24779491a2080d2e27926ef34c) [588e247](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/588e247132b533aab06e8b9f60a12ec0642f95fc) |
 | 17/12/2026 | Lộc | Claude | Hỏi cách build bằng CMake trên Windows (lỗi đường dẫn có dấu) | Không có code trong repo | Chuyển repo sang đường dẫn không dấu, build lại; ctest xanh. | — |
@@ -25,14 +25,14 @@ Ghi NGAY khi dùng AI (không để dồn). Mỗi dòng là một lần dùng. C
 | 24/12/2026 | Lộc | Claude | Viết lại test_handtrace.cpp còn thiếu, tìm lỗi build ở test_oracle.cpp, hướng dẫn git/PR | tests/test_handtrace.cpp, tests/test_oracle.cpp | AI khung test_handtrace.cpp và chỉ ra dòng include sai; Lộc fix, chạy chương trình, xem output A1, A3, A5, A8 | [1e08b85](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/1e08b85718c7819d278bba5b78b69bb7e4512c30) [22beb90](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/22beb90084a60c10821603127f3b45d85b55a525) |
 | 24/12/2026 | Lộc | Claude | Mở rộng bench runner: n = 1k/10k/100k, seed 0-9, --quick, cột commit/flags | src/bench.cpp | AI viết code; Lộc build, fix và chạy, results.csv đủ 66 dòng số liệu | [a81e141](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/a81e1412e553f46d12e6ce1e09d516041902894d) |
 | 24/12/2026 | Lộc | Claude | Hỏi vì sao AVL search chậm hơn BST | src/avl/avl.h (search) | Lộc chạy code, passed | [95f679d](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/95f679dbc4fed39b93a12069294582f83abe9694) |
-24/12/2026 | Lộc | Claude | Vẽ sơ đồ 4 ca xoay và ca erase bf=0 | report/figures/rotations, scripts/draw_rotations.py | AI viết script và tạo hình; Lộc đối chiếu với avl.h
-24/12/2026 | Lộc | Claude | AI viết khung phân tích độ phức tạp | report/04_complexity.md | Lộc hoàn thiện nháp phân tích độ phức tạp
-24/12/2026 | Phước | Claude | AI viết Tổng hợp bảng và biểu đồ (matplotlib, trục log): chiều cao, độ sâu tìm kiếm TB, thời gian build/search; AVL và BST cùng một hình | report/table.md | Phước kiểm tra lại đúng kết quả các test chưa| [345956a] https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/345956a01700422d7981a4010a4fc0d27e56537b|
-| 25/12/2026 | Lộc | Claude | Bảng số liệu lệch results.csv, xin script sinh bảng | scripts/make_table.py, report/figures/table.md | Chạy script, đối chiếu số với results.csv | — |
-| 25/12/2026 | Lộc | Claude | Đối chiếu lý thuyết – thực nghiệm | report/04_complexity.md, mục 7 | AI lập bảng và viết nháp nhận xét; Lộc đối chiếu số với results.csv và chỉnh lại | — |
-| 25/12/2026 | Lộc | Claude | Soạn mục 6, 7 Self-Explanation AVL | docs/self_explanation_avl.md | AI soạn từ log và kết quả test; Lộc kiểm tra lại | — |
-| 25/12/2026 | Lộc | Claude | Giải thích 4 ca xoay (yêu cầu 5) | report/03_selfexp_req5.md | AI viết nháp; Lộc đối chiếu với avl.h và chỉnh sửa | — |
-| 25/12/2026 | Lộc | Claude | Viết Problem restatement | report/01_restatement.md | AI viết nháp; Lộc đối chiếu với đề và chỉnh | — |
+| 24/12/2026 | Lộc | Claude | Vẽ sơ đồ 4 ca xoay và ca erase bf=0 | report/figures/rotations (gồm draw_rotations.py) | AI viết script và tạo hình; Lộc đối chiếu với avl.h | [0aa4f52](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/0aa4f52ae1b6129a11341d556bfe4e598c4d9f2d) |
+| 24/12/2026 | Lộc | Claude | AI viết khung phân tích độ phức tạp | report/04_complexity.md | Lộc hoàn thiện nháp phân tích độ phức tạp | [3724284](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/372428465b123953dd1fdd4237f3073589418b42) [2aff7ad](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/2aff7ad4526203ab88a0f6d62d77b1269f973f68) |
+| 24/12/2026 | Phước | Claude | AI viết Tổng hợp bảng và biểu đồ (matplotlib, trục log): chiều cao, độ sâu tìm kiếm TB, thời gian build/search; AVL và BST cùng một hình | report/figures/table.md | Phước kiểm tra lại đúng kết quả các test chưa | [345956a](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/345956a01700422d7981a4010a4fc0d27e56537b) |
+| 25/12/2026 | Lộc | Claude | Bảng số liệu lệch results.csv, xin script sinh bảng | scripts/make_table.py, report/figures/table.md | Chạy script, đối chiếu số với results.csv | [fa8dd1a](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/fa8dd1adcd2e9fa070b09688b3063efc0a78a286) |
+| 25/12/2026 | Lộc | Claude | Đối chiếu lý thuyết – thực nghiệm | report/04_complexity.md, mục 7 | AI lập bảng và viết nháp nhận xét; Lộc đối chiếu số với results.csv và chỉnh lại | [fff275a](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/fff275a451cb74fdad38bf60f9df4bdd908d9952) |
+| 25/12/2026 | Lộc | Claude | Soạn mục 6, 7 Self-Explanation AVL | docs/self_explanation_avl.md | AI soạn từ log và kết quả test; Lộc kiểm tra lại | [fff275a](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/fff275a451cb74fdad38bf60f9df4bdd908d9952) |
+| 25/12/2026 | Lộc | Claude | Giải thích 4 ca xoay (yêu cầu 5) | report/03_selfexp_req5.md | AI viết nháp; Lộc đối chiếu với avl.h và chỉnh sửa | [5abd509](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/5abd5098ba9b5ace8d5d997a390b5abe2b12d935) |
+| 25/12/2026 | Lộc | Claude | Viết Problem restatement | report/01_restatement.md | AI viết nháp; Lộc đối chiếu với đề và chỉnh | [ea52c38](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/ea52c38604ba07e17fef6cf988df6da8a7f50c92) |
 
 ## Số giờ thực hiện Tuần 1
 
@@ -58,3 +58,15 @@ Tổng cả nhóm: 20 giờ.
 | **Tổng** | **10.5 giờ** | **10.5 giờ** |
 
 Tổng cả nhóm: 21 giờ.
+
+## Số giờ thực hiện Tuần 3
+
+| Hạng mục | Lộc | Phước |
+|---|---|---|
+| Lập trình cá nhân (Lộc: bench runner, `test_edge`, sửa `search` AVL; Phước: chạy benchmark, test stack BST) | 5 giờ | 5 giờ |
+| Sơ đồ, số liệu và phân tích (Lộc: sơ đồ 4 ca xoay, nháp độ phức tạp; Phước: bảng số liệu) | 3.5 giờ | 3.5 giờ |
+| Review chéo cuối tuần (làm chung) | 1 giờ | 1 giờ |
+| Xử lý git, merge PR và AI Usage Log (làm chung) | 2 giờ | 2 giờ |
+| **Tổng** | **11.5 giờ** | **11.5 giờ** |
+
+Tổng cả nhóm: 23 giờ.
