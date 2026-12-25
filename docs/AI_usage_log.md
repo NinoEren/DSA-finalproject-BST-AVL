@@ -32,6 +32,7 @@ Ghi NGAY khi dùng AI (không để dồn). Mỗi dòng là một lần dùng. C
 | 25/12/2026 | Lộc | Claude | Đối chiếu lý thuyết – thực nghiệm | report/04_complexity.md, mục 7 | AI lập bảng và viết nháp nhận xét; Lộc đối chiếu số với results.csv và chỉnh lại | — |
 | 25/12/2026 | Lộc | Claude | Soạn mục 6, 7 Self-Explanation AVL | docs/self_explanation_avl.md | AI soạn từ log và kết quả test; Lộc kiểm tra lại | — |
 | 25/12/2026 | Lộc | Claude | Giải thích 4 ca xoay (yêu cầu 5) | report/03_selfexp_req5.md | AI viết nháp; Lộc đối chiếu với avl.h và chỉnh sửa | — |
+| 25/12/2026 | Lộc | Claude | Viết Problem restatement | report/01_restatement.md | AI viết nháp; Lộc đối chiếu với đề và chỉnh | — |
 
 ## Số giờ thực hiện Tuần 1
 
