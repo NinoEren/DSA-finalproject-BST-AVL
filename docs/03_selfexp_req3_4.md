@@ -41,7 +41,7 @@
 - **Đối chiếu với giá trị chính xác** ở dữ liệu sắp xếp: chiều cao BST bằng đúng n và độ sâu trung bình bằng đúng `(n+1)/2`. AVL cao đúng 10, 14, 17 ở dữ liệu sắp xếp (bằng ⌈log₂(n+1)⌉), không vượt cận `1,4405·log₂(n+2) − 0,3277` đã chứng minh.
 
 ### Kết quả đo
-Nguồn: `report/table.md` (tổng hợp từ CSV thô). Dữ liệu ngẫu nhiên là trung bình ± độ lệch chuẩn của 10 seed; dữ liệu sắp xếp chỉ chạy một lượt nên không có độ lệch chuẩn. Cột kỳ vọng lấy từ giá trị tham chiếu của đề (Mục 12 của kế hoạch).
+Nguồn: `report/figures/table.md` (tổng hợp từ CSV thô). Dữ liệu ngẫu nhiên là trung bình ± độ lệch chuẩn của 10 seed; dữ liệu sắp xếp chỉ chạy một lượt nên không có độ lệch chuẩn. Cột kỳ vọng lấy từ giá trị tham chiếu của đề (Mục 12 của kế hoạch).
 
 | Cây | Dữ liệu | n | Chiều cao | Độ sâu TB | Kỳ vọng (cao; độ sâu TB) |
 |---|---|---:|---:|---:|---|
@@ -74,13 +74,13 @@ Nguồn: `report/table.md` (tổng hợp từ CSV thô). Dữ liệu ngẫu nhi�
 
 ### Bằng chứng
 - `src/utils.h` (`treeStats`) và `tests/test_utils.cpp`: kiểm trên cây dựng tay (chuỗi, cây đầy đủ).
-- CSV thô `results.csv` (commit chạy `aac9bf2`), bảng tổng hợp `report/table.md` (commit [`345956a`](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/345956a01700422d7981a4010a4fc0d27e56537b)); độ lệch chuẩn trong bảng là độ lệch chuẩn mẫu (chia n − 1) trên 10 seed.
+- CSV thô `results.csv` (commit chạy `aac9bf2`), bảng tổng hợp `report/figures/table.md` (commit [`345956a`](https://github.com/NinoEren/DSA-finalproject-BST-AVL/commit/345956a01700422d7981a4010a4fc0d27e56537b)); độ lệch chuẩn trong bảng là độ lệch chuẩn mẫu (chia n − 1) trên 10 seed.
 - Số liệu truy được về dòng CSV: ví dụ BST ngẫu nhiên n = 100.000, 10 dòng seed 0–9 có chiều cao 39, 40, 44, 39, 44, 38, 41, 37, 42, 40, trung bình 40,4.
 - Kiểm thử quy mô lớn n = 100.000 và kiểm tra stack chạy trên GitHub Codespaces (Linux), vì Windows CMD/PowerShell không có `ulimit -s`. Build bằng `g++ -std=c++17 -O2 -g -Isrc` (giữ `assert`, không dùng `-DNDEBUG`), chạy bộ test invariant, BST, edge; riêng BST chạy trong subshell `( ulimit -s 512; ./build/test_bst )` để kiểm tra không tràn stack. Log và exit code lưu trong `tests/output/` (ví dụ `bst_stack_512kb.txt`).
-- Máy: Lenovo LOQ 15ARP9. Do không có biểu đồ, kết quả được trình bày bằng bảng ở trên.
+- Máy: Lenovo LOQ 15ARP9. Biểu đồ: [chiều cao](../report/figures/height.png), [độ sâu tìm kiếm TB](../report/figures/avg_depth.png).
 
 ### Tự làm / có hỗ trợ AI
-- Có hỗ trợ AI (Claude): tổng hợp bảng trong `report/table.md`. Mình đã tự kiểm tra lại các số trong bảng với CSV thô và không thấy vấn đề.
+- Có hỗ trợ AI (Claude): tổng hợp bảng trong `report/figures/table.md`. Mình đã tự kiểm tra lại các số trong bảng với CSV thô và không thấy vấn đề.
 - `treeStats` và `bench.cpp` do Lộc viết.
-- Claude cũng tính lại độc lập trung bình và độ lệch chuẩn từ CSV thô, kết quả khớp với `report/table.md`.
+- Claude cũng tính lại độc lập trung bình và độ lệch chuẩn từ CSV thô, kết quả khớp với `report/figures/table.md`.
 - Mình tự: đối chiếu số liệu với kỳ vọng ở Mục 12 và viết phần nhận xét.
