@@ -20,7 +20,7 @@ và độ sâu tìm kiếm trung bình trên dữ liệu ngẫu nhiên và đã 
 ## Yêu cầu môi trường
 - Trình biên dịch C++17 (g++ hoặc clang >= 11, hoặc MSVC)
 - CMake >= 3.16
-- - Phiên bản thực tế đã dùng: g++ <phiên bản> (MSYS2 ucrt64), CMake <phiên bản>, Windows
+- Phiên bản thực tế đã dùng: g++ 15.2.0 (MSYS2 ucrt64), CMake 4.2.1, Windows
 
 ## Build và chạy
 ```
