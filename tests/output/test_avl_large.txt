@@ -1,0 +1,3 @@
+=== test_avl_large | commit 9e0c3c9 | g++ 13.3.0 Ubuntu (chạy bởi Claude) | ASan+UBSan ===
+test_avl_large: OK, n = 100000, 200000 thao tac, 202 lan kiem bat bien
+exit=0
