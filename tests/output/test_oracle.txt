@@ -1,0 +1,10 @@
+=== test_oracle | commit 9e0c3c9 | g++ 13.3.0 Ubuntu, ASan+UBSan (chạy bởi Claude) ===
+BST: OK (10 seed x 2 khoang khoa x 20000 thao tac)
+  insert moi/trung : 94450/105869
+  erase trung/hut  : 63702/56090
+  search thay/hut  : 42362/37527
+AVL: OK (10 seed x 2 khoang khoa x 20000 thao tac)
+  insert moi/trung : 94450/105869
+  erase trung/hut  : 63702/56090
+  search thay/hut  : 42362/37527
+exit=0

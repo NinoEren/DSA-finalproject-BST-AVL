@@ -19,11 +19,11 @@ Nhóm không chỉnh số liệu cho khớp lý thuyết.
 
 - **Một máy, một lần đo.** Mọi số liệu thời gian đo trên một máy (Lenovo LOQ 15ARP9), mỗi ô trong CSV chỉ đo **một lần**, không lặp lại. Ở n = 1.000 thời gian chỉ cỡ chục micro-giây, nhiễu lớn, nên không dùng để kết luận. Kết quả thời gian chỉ nên đọc theo bậc độ lớn (ví dụ BST sắp xếp n = 100.000 chậm hơn AVL hàng nghìn lần).
 - **Khoá kiểu `int`.** Kết quả không nói gì về khoá dạng khác (chuỗi, đối tượng) nơi chi phí so sánh khác.
-- **Kiểm bất biến đầy đủ chỉ ở n nhỏ.** Gọi `checkInvariant` sau mỗi thao tác tốn O(n) mỗi lần nên chỉ làm được trên cây nhỏ (khoảng khoá 64–1.000 trong `test_avl_invariant`). Với n = 100.000, bất biến được kiểm `[theo chu kỳ, ví dụ mỗi 1.000 thao tác, và ở cuối: xác nhận lại theo test thật]`, không phải sau mỗi thao tác.
-- **Sanitizer.** `[Đã / chưa chạy ASan/UBSan. Nếu chưa: ghi rõ test chỉ chạy với assert bật, chưa có kiểm tra bộ nhớ bằng sanitizer.]`
-- **Phạm vi kiểm tra chéo bằng tay.** Có bản vẽ tay cho cả 8 ví dụ A1–A8, nhưng `test_handtrace.cpp` hiện chỉ in từng bước cho `[A1, A3, A5, A8; cập nhật theo file thật]`. Các ví dụ còn lại chỉ đối chiếu ở cây cuối hoặc bằng bản vẽ.
+- **Kiểm bất biến.** Sau mỗi thao tác chỉ làm trên cây nhỏ (khoảng khoá 64–1.000). Ở n = 100.000 chỉ kiểm định kỳ mỗi 1.000 thao tác (`test_avl_large`).
+- **Sanitizer.** 8 test pass với ASan và UBSan trên Linux (g++ 13.3.0); chưa chạy sanitizer cho `bench`.
+- **Kiểm tra chéo bằng tay.** Chương trình in từng bước cho A1, A3, A5, A8; báo cáo chưa kèm bản tính tay để đối chiếu.
 - **Nguyên nhân AVL tìm chậm hơn BST là giả thuyết.** Với dữ liệu ngẫu nhiên AVL tìm chậm hơn BST (n = 100.000: 12,7 ms so với 7,6 ms) dù độ sâu TB nhỏ hơn. Nhóm chưa làm thí nghiệm để xác nhận nguyên nhân. Giả thuyết là node AVL lớn hơn (thêm trường `height`) và cách các node nằm trong bộ nhớ (cache).
-- **Cột `flags` trong CSV do chương trình gán cứng** là `-O2 -DNDEBUG` khi có `NDEBUG`, không đọc cờ thật của trình biên dịch. `[Xác nhận lần chạy thật dùng -O2.]`
+- **Cột `flags` trong CSV do chương trình gán cứng** là `-O2 -DNDEBUG` khi có `NDEBUG`, không đọc cờ thật của trình biên dịch. CMake đặt `-O2 -DNDEBUG` cho target `bench`.
 - **Biểu đồ** (`report/figures/height.png`, `avg_depth.png`) chỉ biểu diễn chiều cao và độ sâu TB; thời gian build/search chỉ có trong bảng. 
 - **Chưa có test riêng cho bộ sinh dữ liệu** (`gen.h`). Tính đúng được kiểm gián tiếp (benchmark kiểm mọi khoá chèn đều tìm thấy, dữ liệu sắp xếp trùng công thức).
 
