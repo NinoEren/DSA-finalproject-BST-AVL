@@ -40,6 +40,7 @@ Ghi NGAY khi dùng AI (không để dồn). Mỗi dòng là một lần dùng. C
 | 01/01/2027 | Lộc | Claude | Vẽ hình minh hoạ A1, A3, A5, A8 từ output test_handtrace | scripts/draw_traces.py, report/figures/trace_*.png | AI viết script và tạo hình (không phải bản tính tay) | — |
 | 01/01/2027 | Lộc | Claude | Soạn báo cáo tiến độ tuần 4, đối chiếu đồ án với rubric | Báo cáo tuần 4 trên web | AI soạn nháp từ lịch sử commit và ước tính số giờ; Lộc đọc lại trước khi nộp | — |
 | 01/01/2027 | Lộc | Claude | Lập bảng yêu cầu → code và liên hệ đề cương | docs/07_mapping.md, report/report.md, report/report.pdf | AI soạn bảng và ráp lại PDF | — |
+| 01/01/2027 | Lộc | Claude | Đánh giá đồ án, đo lại thời gian, sửa báo cáo | src/bench.cpp, scripts/bench_median.py, report/report.md, docs/ | Claude viết code và đoạn văn; Lộc build, chạy benchmark 10 lượt, check kỹ lại | — |
 
 ## Số giờ thực hiện Tuần 1
 
@@ -77,3 +78,15 @@ Tổng cả nhóm: 21 giờ.
 | **Tổng** | **11.5 giờ** | **11.5 giờ** |
 
 Tổng cả nhóm: 23 giờ.
+
+## Số giờ thực hiện Tuần 4
+
+| Hạng mục (giờ ước tính) | Lộc | Phước |
+|---|---|---|
+| Lập trình và kiểm thử | 3 giờ | 2 giờ |
+| Viết báo cáo và biểu đồ | 5 giờ | 6 giờ |
+| Review chéo | 1 giờ | 1 giờ |
+| Xử lý git, merge PR, AI Usage Log | 3 giờ | 1 giờ |
+| **Tổng** | **12 giờ** | **10 giờ** |
+
+Tổng cả nhóm: 22 giờ.
