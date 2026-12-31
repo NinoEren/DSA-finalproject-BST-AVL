@@ -57,18 +57,21 @@ bool runOne(std::ostream& out, const std::string& treeName, const std::string& d
     return true;
 }
 
-// Usage: bench [--quick] [--commit <hash>]
+// Usage: bench [--quick] [--avl-first] [--commit <hash>]
 int main(int argc, char** argv) {
     bool quick = false;
+    bool avlFirst = false;
     std::string commit = "unknown";
     for (int i = 1; i < argc; ++i) {
         const std::string arg = argv[i];
         if (arg == "--quick") {
             quick = true;
+        } else if (arg == "--avl-first") {
+            avlFirst = true;
         } else if (arg == "--commit" && i + 1 < argc) {
             commit = argv[++i];
         } else {
-            std::cerr << "Usage: bench [--quick] [--commit <hash>]\n";
+            std::cerr << "Usage: bench [--quick] [--avl-first] [--commit <hash>]\n";
             return 1;
         }
     }
@@ -86,17 +89,22 @@ int main(int argc, char** argv) {
     const std::uint64_t seedCount = quick ? 2 : 10;
 
     bool ok = true;
+
+    // Run both trees on the same keys; avlFirst swaps the order.
+    auto runPair = [&](const std::string& dist, int n, std::uint64_t seed,
+                       const std::vector<int>& keys) {
+        if (avlFirst) ok &= runOne<AVLTree>(out, "AVL", dist, n, seed, keys, commit);
+        ok &= runOne<BST>(out, "BST", dist, n, seed, keys, commit);
+        if (!avlFirst) ok &= runOne<AVLTree>(out, "AVL", dist, n, seed, keys, commit);
+    };
+
     for (int n : sizes) {
         for (std::uint64_t seed = 0; seed < seedCount; ++seed) {
-            const auto keys = genRandom(n, seed);
-            ok &= runOne<BST>(out, "BST", "random", n, seed, keys, commit);
-            ok &= runOne<AVLTree>(out, "AVL", "random", n, seed, keys, commit);
+            runPair("random", n, seed, genRandom(n, seed));
         }
         // Sorted input has no randomness: one run (seed column = 0).
         // BST with n = 100000 is O(n^2) and takes a while.
-        const auto keys = genAscending(n);
-        ok &= runOne<BST>(out, "BST", "sorted", n, 0, keys, commit);
-        ok &= runOne<AVLTree>(out, "AVL", "sorted", n, 0, keys, commit);
+        runPair("sorted", n, 0, genAscending(n));
     }
     return ok ? 0 : 1;
 }
