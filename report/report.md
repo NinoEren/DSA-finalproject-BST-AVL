@@ -184,7 +184,7 @@ Nguồn: `report/figures/table.md` (tổng hợp từ CSV thô). Dữ liệu ng�
 
 ### Tự làm / có hỗ trợ AI
 - Có hỗ trợ AI (Claude): tổng hợp bảng trong `report/figures/table.md`. Mình đã tự kiểm tra lại các số trong bảng với CSV thô và không thấy vấn đề.
-- `treeStats` và `bench.cpp` do Lộc viết.
+- treeStats: Claude đưa sơ đồ code, Lộc bổ sung bản lặp, kiểm tra và ghi chú. bench.cpp: Claude tạo khung và viết phần mở rộng (n, seed, cột commit/flags); Lộc sửa, build, chạy.
 - Claude cũng tính lại độc lập trung bình và độ lệch chuẩn từ CSV thô, kết quả khớp với `report/figures/table.md`.
 - Mình tự: đối chiếu số liệu với kỳ vọng ở Mục 12 và viết phần nhận xét.
 
