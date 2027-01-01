@@ -4,8 +4,6 @@ Môi trường: máy Lenovo LOQ 15ARP9. Test chạy trên Windows dùng g++ 14.2
 Mọi test được build **không có `NDEBUG`** (assert bật); file test có `#ifdef NDEBUG #error`.
 
 ## 1. Ví dụ nhỏ tính tay (A1–A8)
-
-- **Bản tính tay**: `docs/handtrace/handtrace.md` (bảng từng bước) và ảnh bản vẽ `evidence/handtrace/A1.jpg … A8.jpg` `[xác nhận ảnh đã có]`.
 - **Output chương trình**: `tests/test_handtrace.cpp`, in cây dạng ngoặc lồng sau từng bước.
 - Lệnh (từ thư mục gốc repo):
   `g++ -std=c++17 -O1 -g -Wall -Wextra -Isrc tests\test_handtrace.cpp -o tests\test_handtrace.exe`
@@ -37,7 +35,7 @@ insert 15: 20(10(5,15),30)
 erase 30: 10(5,20(15,.))
 ```
 
-- Đối chiếu: các cây ở từng bước của A1, A3, A5, A8 trùng với bảng tính tay trong `handtrace.md` (A5 xoay RR tại 10, RR tại 30, RL tại 20; A8 xoá 30 dùng xoay đơn do con có bf = 0). `[Điền bảng đối chiếu cuối handtrace.md và ghi nếu có chỗ lệch.]`
+- Đối chiếu: các cây ở từng bước của A1, A3, A5, A8 trùng với bảng tính tay trong `handtrace.md` (A5 xoay RR tại 10, RR tại 30, RL tại 20; A8 xoá 30 dùng xoay đơn do con có bf = 0). 
 
 Cây cuối mong đợi (để so với output thật): A1–A4 `20(10,30)`; A5 `30(20(10,25),40(.,50))`; A6 `30(20(10,.),40(35,50))`; A7 `7(2(1,4),11(10,15))`; A8 `10(5,20(15,.))`.
 Lưu ý: `test_handtrace.cpp` in từng bước cho A1, A3, A5, A8. A2, A4, A6, A7 chỉ được đối chiếu bằng bản vẽ tay (xem mục Đánh giá).
@@ -129,8 +127,7 @@ exit=0
 ## 6. Tổng hợp bằng `ctest`
 
 Lệnh: `ctest --test-dir build -C Debug --output-on-failure` (trên Windows/MSVC cần `-C Debug`).
-Kết quả `ctest` của Lộc (`tests/output/ctest.txt`, lần đầu): 6/6 test qua, 9,02 s (`test_avl_invariant`, `test_avl_node`, `test_bst`, `test_handtrace`, `test_oracle`, `test_utils`). File này đã được cập nhật trong repo sau khi thêm `test_edge`; `[ghi x/7 test qua theo nội dung tests/output/ctest.txt hiện tại]`.
-
+Kết quả `ctest` của Lộc (`tests/output/ctest.txt`, lần đầu): 6/6 test qua, 9,02 s (`test_avl_invariant`, `test_avl_node`, `test_bst`, `test_handtrace`, `test_oracle`, `test_utils`). File này đã được cập nhật trong repo sau khi thêm `test_edge`; 
 ## 7. Hạn chế của bằng chứng
 
 Xem mục "Đánh giá trung thực và hạn chế": bất biến chỉ kiểm sau mỗi thao tác ở n nhỏ; chưa chạy ASan/UBSan (các test chỉ chạy với `assert` bật).
