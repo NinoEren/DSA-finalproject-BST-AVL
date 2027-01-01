@@ -12,7 +12,7 @@ Cây viết dạng ngoặc lồng, ví dụ `30(20(10,25),40(.,50))`.
 | chèn 20 | `10(.,20)` | — | — |
 | chèn 30 | `20(10,30)` | 10 (bf = −2, con phải 20 có bf = −1) | RR: xoay trái tại 10 |
 
-Cây cuối: `20(10,30)`, chiều cao 2. Sơ đồ từng bước: `evidence/A1.png`
+Cây cuối: `20(10,30)`, chiều cao 2. Sơ đồ từng bước: `![Sơ đồ A1](evidence/A1.png)`
 
 ## A2 — Chèn 30, 20, 10
 
@@ -32,7 +32,7 @@ Cây cuối: `20(10,30)`, chiều cao 2.
 | chèn 10 | `30(10,.)` | — | — |
 | chèn 20 | `20(10,30)` | 30 (bf = +2, con trái 10 có bf = −1) | LR: xoay trái tại 10, rồi xoay phải tại 30 |
 
-Cây cuối: `20(10,30)`, chiều cao 2. Sơ đồ từng bước: `evidence/A3.png`
+Cây cuối: `20(10,30)`, chiều cao 2. Sơ đồ từng bước: `![Sơ đồ A3](evidence/A3.png)`
 
 ## A4 — Chèn 10, 30, 20
 
@@ -55,7 +55,7 @@ Cây cuối: `20(10,30)`, chiều cao 2.
 | chèn 50 | `20(10,40(30,50))` | 30 (bf = −2, con phải 40 có bf = −1) | RR: xoay trái tại 30 |
 | chèn 25 | `30(20(10,25),40(.,50))` | 20 (bf = −2, con phải 40 có bf = +1) | RL: xoay phải tại 40, rồi xoay trái tại 20 |
 
-Cây cuối: `30(20(10,25),40(.,50))`, chiều cao 3. Sơ đồ từng bước: `evidence/A5.png`
+Cây cuối: `30(20(10,25),40(.,50))`, chiều cao 3. Sơ đồ từng bước: `![Sơ đồ A5](evidence/A5.png)`
 
 ## A6 — Chèn 50, 40, 30, 20, 10, 35
 
@@ -99,7 +99,7 @@ Cây cuối: `7(2(1,4),11(10,15))`, chiều cao 3.
 | chèn 15 | `20(10(5,15),30)` | — | — |
 | xoá 30 | `10(5,20(15,.))` | 20 (bf = +2, con trái 10 có bf = **0**) | LL: xoay đơn phải tại 20 (không dùng xoay kép) |
 
-Cây cuối: `10(5,20(15,.))`, chiều cao 3. Chiều cao cây con sau khi xoay **không giảm** (bf con = 0 chỉ xảy ra khi xoá). Sơ đồ từng bước: `evidence/A8.png`
+Cây cuối: `10(5,20(15,.))`, chiều cao 3. Chiều cao cây con sau khi xoay **không giảm** (bf con = 0 chỉ xảy ra khi xoá). Sơ đồ từng bước: `![Sơ đồ A8](evidence/A8.png)`
 
 ## Đối chiếu với output chương trình
 
