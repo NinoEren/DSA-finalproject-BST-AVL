@@ -1,0 +1,3 @@
+=== test_utils | commit 9e0c3c9 | g++ 13.3.0 Ubuntu (chạy bởi Claude) | ulimit -s 512 ===
+test_utils: OK
+exit=0

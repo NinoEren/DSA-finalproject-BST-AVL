@@ -1,0 +1,23 @@
+=== tat ca test | commit 9e0c3c9 | g++ 13.3.0 Ubuntu (chạy bởi Claude) | ASan+UBSan ===
+--- test_avl_invariant: exit=0
+TONG: 420000 thao tac, invariant dung sau moi thao tac
+max xoay trong mot lan erase = 3
+max xoay trong mot lan insert = 1
+--- test_avl_large: exit=0
+test_avl_large: OK, n = 100000, 200000 thao tac, 202 lan kiem bat bien
+--- test_avl_node: exit=0
+test_avl_node: OK
+--- test_bst: exit=0
+test_bst: OK
+--- test_edge: exit=0
+test_edge: OK
+--- test_handtrace: exit=0
+insert 5: 20(10(5,.),30)
+insert 15: 20(10(5,15),30)
+erase 30: 10(5,20(15,.))
+--- test_oracle: exit=0
+  insert moi/trung : 94450/105869
+  erase trung/hut  : 63702/56090
+  search thay/hut  : 42362/37527
+--- test_utils: exit=0
+test_utils: OK
